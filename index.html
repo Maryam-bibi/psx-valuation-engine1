@@ -3,59 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PSX Islamic Bank Valuator</title>
+<title>PSX Islamic Bank TTM Valuator</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f7;color:#17202a}
-header{background:#111827;color:#fff;padding:18px 14px;text-align:center}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5f7;
+ color:#17202a
+}
+
+header{
+ background:#111827;
+ color:#fff;
+ padding:18px 14px;
+ text-align:center
+}
+
 h1{font-size:21px;margin:0}
 h2{font-size:17px;margin:0 0 12px}
-h3{font-size:14px;margin:12px 0 8px}
-.wrap{max-width:1150px;margin:auto;padding:12px}
-.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:13px;box-shadow:0 2px 8px #0001}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.metric{background:#f8fafc;border-radius:9px;padding:10px}
+
+.wrap{
+ max-width:1200px;
+ margin:auto;
+ padding:12px
+}
+
+.card{
+ background:#fff;
+ border-radius:12px;
+ padding:14px;
+ margin-bottom:13px;
+ box-shadow:0 2px 8px #0001
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px
+}
+
+.grid3{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px
+}
+
+.metric{
+ background:#f8fafc;
+ border-radius:9px;
+ padding:10px
+}
+
 .metric b{font-size:17px}
-.big{font-size:24px;font-weight:800}
-label{font-size:12px;color:#4b5563;display:block;margin-top:5px}
+
+.big{
+ font-size:24px;
+ font-weight:800
+}
+
+label{
+ font-size:12px;
+ color:#4b5563;
+ display:block;
+ margin-top:5px
+}
+
 input,select,button{
- width:100%;padding:10px;border:1px solid #ccd2d9;
- border-radius:8px;font-size:14px;margin:4px 0
+ width:100%;
+ padding:10px;
+ border:1px solid #ccd2d9;
+ border-radius:8px;
+ font-size:14px;
+ margin:4px 0
 }
-button{background:#111827;color:#fff;border:0;font-weight:700;cursor:pointer}
-.secondary{background:#e5e7eb;color:#111827}
-.danger{background:#b91c1c}
-.good{color:#15803d}
-.bad{color:#b91c1c}
-.warn{color:#b45309}
-.blue{color:#1d4ed8}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{border-bottom:1px solid #e5e7eb;padding:7px 4px;text-align:center}
-th{background:#f1f5f9}
-.small{font-size:11px;color:#64748b;line-height:1.5}
-.pill{
- display:inline-block;padding:5px 8px;border-radius:99px;
- background:#e5e7eb;font-size:11px;font-weight:700
+
+button{
+ background:#111827;
+ color:#fff;
+ border:0;
+ font-weight:700;
+ cursor:pointer
 }
-.source{
- background:#eef2ff;border-radius:9px;padding:10px;
- font-size:12px;line-height:1.5;margin-top:10px
+
+.secondary{
+ background:#e5e7eb;
+ color:#111827
 }
-.target{
- background:#f8fafc;border:1px solid #e5e7eb;
- border-radius:10px;padding:12px
+
+.danger{
+ background:#b91c1c
 }
+
+.good{
+ color:#15803d
+}
+
+.bad{
+ color:#b91c1c
+}
+
+.warn{
+ color:#b45309
+}
+
+.blue{
+ color:#1d4ed8
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:12px
+}
+
+th,td{
+ border-bottom:1px solid #e5e7eb;
+ padding:8px 5px;
+ text-align:center
+}
+
+th{
+ background:#f1f5f9
+}
+
+.rank1{
+ background:#ecfdf5
+}
+
+.rank2{
+ background:#fffbeb
+}
+
+.rank3{
+ background:#fef2f2
+}
+
+.score{
+ font-size:20px;
+ font-weight:800
+}
+
+.small{
+ font-size:11px;
+ color:#64748b;
+ line-height:1.5
+}
+
 .notice{
- background:#fff7ed;border-radius:9px;padding:10px;
- font-size:12px;color:#9a3412
+ background:#eef2ff;
+ border-radius:9px;
+ padding:10px;
+ font-size:12px;
+ line-height:1.5
 }
-@media(max-width:700px){
- .grid,.grid3{grid-template-columns:1fr}
- table{font-size:10px}
- th,td{padding:6px 3px}
- .big{font-size:21px}
+
+.verdict{
+ font-weight:800;
+ padding:5px 7px;
+ border-radius:7px
+}
+
+.buy{
+ background:#dcfce7;
+ color:#166534
+}
+
+.hold{
+ background:#fef3c7;
+ color:#92400e
+}
+
+.avoid{
+ background:#fee2e2;
+ color:#991b1b
+}
+
+@media(max-width:750px){
+ .grid,.grid3{
+  grid-template-columns:1fr
+ }
+
+ table{
+  font-size:10px
+ }
+
+ th,td{
+  padding:6px 3px
+ }
 }
 </style>
 </head>
@@ -63,163 +200,191 @@ th{background:#f1f5f9}
 <body>
 
 <header>
-<h1>PSX Islamic Bank Valuator</h1>
+<h1>PSX Islamic Bank TTM Valuator</h1>
+
 <div style="font-size:12px;color:#cbd5e1">
 MEBL • BIPL • FABL
 </div>
 </header>
 
+
 <div class="wrap">
 
-<!-- ADD DATA -->
+
+<!-- =====================================================
+     TTM DATA
+====================================================== -->
+
 <div class="card">
-<h2>1. Add Financial Report</h2>
+
+<h2>1. Enter TTM Data</h2>
+
+<div class="notice">
+Enter the same/latest TTM period for all three banks.
+The system compares the banks using only this TTM snapshot.
+Previous TTM snapshots remain saved automatically.
+</div>
+
+<br>
 
 <div class="grid">
 
 <div>
+<label>TTM Period / Date</label>
+<input id="period"
+placeholder="e.g. TTM June 2026">
+</div>
+
+<div>
 <label>Bank</label>
+
 <select id="bank">
 <option>MEBL</option>
 <option>BIPL</option>
 <option>FABL</option>
 </select>
+
 </div>
 
-<div>
-<label>Report type</label>
-<select id="type">
-<option value="Annual">Annual</option>
-<option value="Quarter">Quarterly</option>
-<option value="Cumulative">Cumulative YTD</option>
-</select>
 </div>
 
-<div>
-<label>Period</label>
-<input id="period"
-placeholder="FY 2025 / Q1 2026 / H1 2026 / 9M 2026">
-</div>
+
+<div class="grid3">
 
 <div>
-<label>Share price at report period</label>
+<label>Current Share Price</label>
 <input id="price" type="number" step="0.01">
 </div>
 
 <div>
-<label>EPS for this report</label>
+<label>TTM EPS</label>
 <input id="eps" type="number" step="0.01">
 </div>
 
 <div>
-<label>Book value/share</label>
+<label>Price / Book (P/B)</label>
+<input id="pb" type="number" step="0.01">
+</div>
+
+<div>
+<label>Price / Earnings (P/E)</label>
+<input id="pe" type="number" step="0.01">
+</div>
+
+<div>
+<label>Dividend Yield %</label>
+<input id="divYield" type="number" step="0.01">
+</div>
+
+<div>
+<label>Return on Assets (ROA) %</label>
+<input id="roa" type="number" step="0.01">
+</div>
+
+<div>
+<label>Book Value / Net Asset per Share</label>
 <input id="bvps" type="number" step="0.01">
 </div>
 
 <div>
-<label>ROE %</label>
-<input id="roe" type="number" step="0.01">
+<label>Investment / Deposit %</label>
+<input id="investmentDeposit" type="number" step="0.01">
 </div>
 
 <div>
-<label>Dividend/share</label>
-<input id="dividend" type="number" step="0.01">
+<label>Deposit / Equity</label>
+<input id="depositEquity" type="number" step="0.01">
+</div>
+
+<div>
+<label>Equity / Advance %</label>
+<input id="equityAdvance" type="number" step="0.01">
+</div>
+
+<div>
+<label>Equity / Asset %</label>
+<input id="equityAsset" type="number" step="0.01">
+</div>
+
+<div>
+<label>Solvency Ratio %</label>
+<input id="solvency" type="number" step="0.01">
+</div>
+
+<div>
+<label>Cash / Deposit %</label>
+<input id="cashDeposit" type="number" step="0.01">
 </div>
 
 </div>
 
-<button onclick="saveRecord()">Save / Update Report</button>
+<br>
+
+<button onclick="saveRecord()">
+Save TTM Data
+</button>
 
 <div class="small">
-Enter each report only once. For example:
-FY2023, FY2024, FY2025, Q1 2026, Q2 2026.
-The data remains saved on this device even after closing the browser.
+If you enter the same bank and same period again, the old record is updated instead of creating a duplicate.
 </div>
 
 </div>
 
 
-<!-- VALUATION -->
+<!-- =====================================================
+     COMPARISON
+====================================================== -->
+
 <div class="card">
 
-<h2>2. Current Valuation</h2>
+<h2>2. TTM Undervaluation Ranking</h2>
+
+<div id="mainComparison"></div>
+
+</div>
+
+
+<!-- =====================================================
+     INDIVIDUAL FAIR VALUE
+====================================================== -->
+
+<div class="card">
+
+<h2>3. Detailed Valuation</h2>
 
 <div class="grid">
 
 <div>
-<label>Select bank</label>
+<label>Select Bank</label>
+
 <select id="viewBank" onchange="renderAll()">
 <option>MEBL</option>
 <option>BIPL</option>
 <option>FABL</option>
 </select>
-</div>
 
-<div>
-<label>Current market price</label>
-<input id="currentPrice"
-type="number"
-step="0.01"
-placeholder="Enter today's price"
-oninput="renderAll()">
 </div>
 
 </div>
 
-<div id="valuation"></div>
+<div id="detail"></div>
 
 </div>
 
 
-<!-- TARGETS -->
+<!-- =====================================================
+     HISTORY
+====================================================== -->
+
 <div class="card">
 
-<h2>3. Forward Price Targets</h2>
-
-<div id="targets"></div>
-
-</div>
-
-
-<!-- COMPARISON -->
-<div class="card">
-
-<h2>4. Bank Comparison</h2>
-
-<div style="overflow-x:auto">
-<table>
-<thead>
-<tr>
-<th>Bank</th>
-<th>Price</th>
-<th>TTM EPS</th>
-<th>P/E</th>
-<th>P/B</th>
-<th>ROE</th>
-<th>5Y ROE</th>
-<th>Fair Value</th>
-<th>1Y Target</th>
-<th>Upside</th>
-<th>Verdict</th>
-</tr>
-</thead>
-
-<tbody id="comparison"></tbody>
-</table>
-</div>
-
-</div>
-
-
-<!-- HISTORY -->
-<div class="card">
-
-<h2>5. Saved Historical Data</h2>
+<h2>4. Saved TTM History</h2>
 
 <div class="grid">
 
 <div>
 <label>Bank</label>
+
 <select id="historyBank" onchange="renderHistory()">
 <option>MEBL</option>
 <option>BIPL</option>
@@ -230,96 +395,111 @@ oninput="renderAll()">
 </div>
 
 <div style="overflow-x:auto">
+
 <table>
+
 <thead>
 <tr>
 <th>Period</th>
-<th>Type</th>
 <th>Price</th>
 <th>EPS</th>
+<th>P/E</th>
+<th>P/B</th>
+<th>Yield</th>
+<th>ROA</th>
 <th>BVPS</th>
-<th>ROE</th>
-<th>Div</th>
+<th>Solvency</th>
 <th>Delete</th>
 </tr>
 </thead>
 
 <tbody id="history"></tbody>
+
 </table>
-</div>
 
 </div>
 
+</div>
 
-<!-- ASSUMPTIONS -->
+
+<!-- =====================================================
+     SETTINGS
+====================================================== -->
+
 <div class="card">
 
-<h2>6. Valuation Assumptions</h2>
+<h2>5. Comparison Weighting</h2>
 
 <div class="grid3">
 
 <div>
-<label>Cost of equity %</label>
-<input id="ke" type="number" value="16" step="0.1"
+<label>Valuation Weight %</label>
+<input id="valuationWeight"
+type="number"
+value="60"
+step="1"
 oninput="renderAll()">
 </div>
 
 <div>
-<label>Long-term growth %</label>
-<input id="g" type="number" value="8" step="0.1"
+<label>Profitability Weight %</label>
+<input id="profitWeight"
+type="number"
+value="20"
+step="1"
 oninput="renderAll()">
 </div>
 
 <div>
-<label>P/B weight %</label>
-<input id="wPB" type="number" value="50" step="1"
-oninput="renderAll()">
-</div>
-
-<div>
-<label>P/E weight %</label>
-<input id="wPE" type="number" value="30" step="1"
-oninput="renderAll()">
-</div>
-
-<div>
-<label>Dividend weight %</label>
-<input id="wDDM" type="number" value="20" step="1"
+<label>Financial Strength Weight %</label>
+<input id="strengthWeight"
+type="number"
+value="20"
+step="1"
 oninput="renderAll()">
 </div>
 
 </div>
 
 <div class="small">
-The engine uses historical earnings, ROE, valuation multiples,
-dividend history and current fundamentals. Growth is automatically
-estimated from the bank's saved history.
-</div>
+
+Default system:
+<br>
+60% = valuation
+<br>
+20% = profitability
+<br>
+20% = financial strength
+
+Weights are automatically normalized if they do not equal exactly 100%.
 
 </div>
 
+</div>
 
-<!-- BACKUP -->
+
+<!-- =====================================================
+     BACKUP
+====================================================== -->
+
 <div class="card">
 
-<h2>7. Backup</h2>
+<h2>6. Backup</h2>
 
-<button onclick="exportData()">Download Complete Backup</button>
+<button onclick="exportData()">
+Download Complete Backup
+</button>
 
 <input type="file"
 accept=".json"
 onchange="importData(event)">
 
 <button class="danger" onclick="clearAll()">
-Delete All Data
+Delete All Saved Data
 </button>
 
-<div class="small">
-Backup is important if you change phone/browser.
-The browser's local storage normally keeps the data automatically.
 </div>
 
-</div>
 
 </div>
 
@@ -327,7 +507,7 @@ The browser's local storage normally keeps the data automatically.
 <script>
 
 /* =========================================================
-   DATABASE
+ DATABASE
 ========================================================= */
 
 const BANKS={
@@ -336,1443 +516,1259 @@ const BANKS={
  FABL:"Faysal Bank"
 };
 
-const STORAGE="psxIslamicBankValuatorV2";
+const STORAGE="PSX_TTM_BANK_VALUATOR_V3";
 
-let saved=JSON.parse(
- localStorage.getItem(STORAGE)||"null"
-);
+let database=
+ JSON.parse(localStorage.getItem(STORAGE)||"null");
 
 
-/* Migrate old version automatically */
-if(!saved){
+if(!database){
 
- let old=JSON.parse(
-   localStorage.getItem("psxIslamicBankValuator")||"null"
+ database={
+  MEBL:[],
+  BIPL:[],
+  FABL:[],
+  settings:{
+   valuation:60,
+   profit:20,
+   strength:20
+  }
+ };
+
+ localStorage.setItem(
+  STORAGE,
+  JSON.stringify(database)
  );
-
- if(old && old.MEBL){
-
-   saved={
-     data:old,
-     settings:{
-       ke:16,
-       g:8,
-       wPB:50,
-       wPE:30,
-       wDDM:20
-     }
-   };
-
- }else{
-
-   saved={
-     data:{
-       MEBL:[],
-       BIPL:[],
-       FABL:[]
-     },
-     settings:{
-       ke:16,
-       g:8,
-       wPB:50,
-       wPE:30,
-       wDDM:20
-     }
-   };
- }
-
- localStorage.setItem(STORAGE,JSON.stringify(saved));
 }
 
 
-let data=saved.data;
-
 for(const b of Object.keys(BANKS)){
- if(!data[b]) data[b]=[];
+
+ if(!database[b])
+  database[b]=[];
+
 }
 
 
 /* =========================================================
-   BASIC FUNCTIONS
+ BASIC FUNCTIONS
 ========================================================= */
 
 function db(){
+
  localStorage.setItem(
-   STORAGE,
-   JSON.stringify({
-     data:data,
-     settings:{
-       ke:n("ke"),
-       g:n("g"),
-       wPB:n("wPB"),
-       wPE:n("wPE"),
-       wDDM:n("wDDM")
-     }
-   })
+  STORAGE,
+  JSON.stringify(database)
  );
+
 }
+
 
 function n(id){
+
  return parseFloat(
-   document.getElementById(id).value
+  document.getElementById(id).value
  )||0;
-}
 
-function recs(b){
- return data[b]||[];
 }
 
 
-/* =========================================================
-   PERIOD PARSING
-========================================================= */
+function records(bank){
 
-function yearOf(period){
+ return database[bank]||[];
 
- let m=String(period).match(/(20\d{2})/);
-
- return m?parseInt(m[1]):0;
 }
 
-function quarterNumber(period){
 
- let p=String(period).toUpperCase();
+function getSettings(){
 
- if(/Q1/.test(p)) return 1;
- if(/Q2/.test(p)) return 2;
- if(/Q3/.test(p)) return 3;
- if(/Q4/.test(p)) return 4;
+ return{
 
- return 0;
-}
+  valuation:n("valuationWeight"),
+  profit:n("profitWeight"),
+  strength:n("strengthWeight")
 
-function cumulativeNumber(period){
+ };
 
- let p=String(period).toUpperCase();
-
- if(/H1|6M/.test(p)) return 2;
- if(/9M/.test(p)) return 3;
-
- return 0;
 }
 
 
 /* =========================================================
-   SORTING
-========================================================= */
-
-function sortRecords(b){
-
- data[b].sort((a,z)=>{
-
-   const ya=yearOf(a.period);
-   const yz=yearOf(z.period);
-
-   if(ya!==yz) return ya-yz;
-
-   const qa=quarterNumber(a.period);
-   const qz=quarterNumber(z.period);
-
-   if(qa!==qz) return qa-qz;
-
-   return a.saved-z.saved;
- });
-}
-
-
-/* =========================================================
-   SAVE / UPDATE
+ SAVE
 ========================================================= */
 
 function saveRecord(){
 
- const b=document.getElementById("bank").value;
+ const bank=
+  document.getElementById("bank").value;
+
+ const period=
+  document.getElementById("period")
+  .value
+  .trim();
+
+ if(!period){
+
+  alert("Enter TTM period.");
+
+  return;
+ }
+
 
  const r={
-   type:document.getElementById("type").value,
-   period:document.getElementById("period").value.trim(),
-   price:n("price"),
-   eps:n("eps"),
-   bvps:n("bvps"),
-   roe:n("roe"),
-   dividend:n("dividend"),
-   saved:Date.now()
+
+  period:period,
+
+  price:n("price"),
+
+  eps:n("eps"),
+
+  pb:n("pb"),
+
+  pe:n("pe"),
+
+  divYield:n("divYield"),
+
+  roa:n("roa"),
+
+  bvps:n("bvps"),
+
+  investmentDeposit:n("investmentDeposit"),
+
+  depositEquity:n("depositEquity"),
+
+  equityAdvance:n("equityAdvance"),
+
+  equityAsset:n("equityAsset"),
+
+  solvency:n("solvency"),
+
+  cashDeposit:n("cashDeposit"),
+
+  saved:Date.now()
+
  };
 
- if(!r.period){
-   alert("Enter the report period.");
-   return;
- }
 
  if(r.price<=0){
-   alert("Enter the share price at that report period.");
-   return;
+
+  alert("Enter current share price.");
+
+  return;
+
+ }
+
+ if(r.eps<=0){
+
+  alert("Enter TTM EPS.");
+
+  return;
+
+ }
+
+ if(r.pb<=0 || r.pe<=0){
+
+  alert("Enter P/E and P/B.");
+
+  return;
+
  }
 
 
- /* Same period = update instead of duplicate */
- const existing=data[b].findIndex(
-   x=>x.period.toUpperCase()===r.period.toUpperCase()
- );
+ const exists=
+  database[bank].findIndex(
+   x=>x.period.toLowerCase()
+    ===period.toLowerCase()
+  );
 
- if(existing>=0){
 
-   r.saved=data[b][existing].saved;
-   data[b][existing]=r;
+ if(exists>=0){
+
+  r.saved=
+   database[bank][exists].saved;
+
+  database[bank][exists]=r;
+
+  alert("TTM record updated.");
 
  }else{
 
-   data[b].push(r);
+  database[bank].push(r);
+
+  alert("TTM record saved.");
+
  }
 
- sortRecords(b);
+
  db();
+
  renderAll();
 
- document.getElementById("period").value="";
- document.getElementById("price").value="";
- document.getElementById("eps").value="";
- document.getElementById("bvps").value="";
- document.getElementById("roe").value="";
- document.getElementById("dividend").value="";
-
- alert(existing>=0?"Record updated.":"Record saved.");
 }
 
 
 /* =========================================================
-   ANNUAL / QUARTER / CUMULATIVE
+ LATEST TTM
 ========================================================= */
 
-function annuals(b){
+function latest(bank){
 
- return recs(b)
-   .filter(x=>x.type==="Annual")
-   .sort((a,z)=>yearOf(a.period)-yearOf(z.period));
-}
-
-function quarters(b){
-
- return recs(b)
-   .filter(x=>x.type==="Quarter")
-   .sort((a,z)=>{
-
-     const ya=yearOf(a.period);
-     const yz=yearOf(z.period);
-
-     if(ya!==yz)return ya-yz;
-
-     return quarterNumber(a.period)-
-            quarterNumber(z.period);
-   });
-}
-
-function cumulative(b){
-
- return recs(b)
-   .filter(x=>x.type==="Cumulative");
-}
-
-
-/* =========================================================
-   LATEST DATA
-========================================================= */
-
-function latest(b){
-
- const a=recs(b);
-
- if(!a.length)return null;
-
- return [...a].sort(
-   (x,z)=>z.saved-x.saved
- )[0];
-}
-
-function latestFundamentals(b){
-
- const a=recs(b);
-
- if(!a.length)return null;
-
- return [...a].sort((x,z)=>{
-
-   const y1=yearOf(x.period);
-   const y2=yearOf(z.period);
-
-   if(y1!==y2)return y2-y1;
-
-   const q1=quarterNumber(x.period) ||
-            cumulativeNumber(x.period) ||
-            4;
-
-   const q2=quarterNumber(z.period) ||
-            cumulativeNumber(z.period) ||
-            4;
-
-   return q2-q1;
-
- })[0];
-}
-
-
-/* =========================================================
-   TTM EPS
-========================================================= */
-
-/*
- Methods:
-
- 1. Four individual quarters:
-    Q1+Q2+Q3+Q4
-
- 2. Latest cumulative period:
-    FY previous year
-    - same cumulative period previous year
-    + latest cumulative period
-
- 3. H1/9M information when previous comparable
-    cumulative report exists.
-
- 4. Otherwise latest annual EPS.
-*/
-
-function ttmInfo(b){
-
- const q=quarters(b);
-
- /* Four latest quarters */
- if(q.length>=4){
-
-   const last=q.slice(-4);
-
-   const consecutive=last.every((x,i)=>{
-
-     if(i===0)return true;
-
-     const prev=quarterNumber(last[i-1].period);
-     const cur=quarterNumber(x.period);
-
-     const yp=yearOf(last[i-1].period);
-     const yc=yearOf(x.period);
-
-     return (
-       (yp===yc && cur===prev+1) ||
-       (yc===yp+1 && prev===4 && cur===1)
-     );
-   });
-
-   if(consecutive){
-
-     return {
-       eps:last.reduce((s,x)=>s+x.eps,0),
-       source:last.map(x=>x.period).join(" + ")
-     };
-   }
- }
-
-
- /* Cumulative report */
- const cums=cumulative(b);
-
- if(cums.length){
-
-   const latestCum=[...cums].sort((a,z)=>{
-
-     const ya=yearOf(a.period);
-     const yz=yearOf(z.period);
-
-     if(ya!==yz)return yz-ya;
-
-     return cumulativeNumber(z.period)-
-            cumulativeNumber(a.period);
-
-   })[0];
-
-   const y=yearOf(latestCum.period);
-   const n=cumulativeNumber(latestCum.period);
-
-   if(n>0){
-
-     const prevAnnual=annuals(b)
-       .find(x=>yearOf(x.period)===y-1);
-
-     const prevCum=cums.find(x=>
-       yearOf(x.period)===y-1 &&
-       cumulativeNumber(x.period)===n
-     );
-
-     if(prevAnnual && prevCum){
-
-       return {
-         eps:
-           prevAnnual.eps-
-           prevCum.eps+
-           latestCum.eps,
-
-         source:
-           `${prevAnnual.period} - ${prevCum.period} + ${latestCum.period}`
-       };
-     }
-   }
- }
-
-
- /* Individual quarter + annual fallback */
- if(q.length){
-
-   const last4=q.slice(-4);
-
-   if(last4.length>=1){
-
-     const sum=last4.reduce(
-       (s,x)=>s+x.eps,0
-     );
-
-     if(last4.length===4){
-
-       return {
-         eps:sum,
-         source:last4.map(x=>x.period).join(" + ")
-       };
-     }
-   }
- }
-
-
- const a=annuals(b);
-
- if(a.length){
-
-   const l=a[a.length-1];
-
-   return {
-     eps:l.eps,
-     source:l.period+" (annual fallback)"
-   };
- }
-
- return {eps:0,source:"No EPS data"};
-}
-
-
-/* =========================================================
-   TTM DIVIDEND
-========================================================= */
-
-function ttmDividend(b){
-
- const a=annuals(b);
-
- if(a.length){
-
-   return a[a.length-1].dividend||0;
- }
-
- return 0;
-}
-
-
-/* =========================================================
-   HISTORICAL STATS
-========================================================= */
-
-function fiveYearROE(b){
-
- const a=annuals(b)
-   .filter(x=>x.roe>0)
-   .slice(-5);
-
- if(!a.length)return 0;
-
- return a.reduce(
-   (s,x)=>s+x.roe,0
- )/a.length;
-}
-
-
-function sustainableROE(b){
-
- const l=latestFundamentals(b);
- const avg=fiveYearROE(b);
-
- if(!l)return 0;
-
- if(!avg)return l.roe||0;
-
- return avg*.7+(l.roe||0)*.3;
-}
-
-
-/* =========================================================
-   HISTORICAL EPS GROWTH
-========================================================= */
-
-function CAGR(start,end,years){
-
- if(start<=0 || end<=0 || years<=0)
-   return null;
-
- return (
-   Math.pow(end/start,1/years)-1
- )*100;
-}
-
-
-function growthEstimate(b){
-
- const a=annuals(b)
-   .filter(x=>x.eps>0)
-   .sort((x,z)=>yearOf(x.period)-yearOf(z.period));
-
- if(a.length<2){
-
-   const roe=sustainableROE(b);
-
-   return Math.max(
-     -10,
-     Math.min(20,roe*.35)
-   );
- }
-
-
- const latestA=a[a.length-1];
-
- let growths=[];
-
- if(a.length>=3){
-
-   const start=a[a.length-3];
-
-   const c=CAGR(
-     start.eps,
-     latestA.eps,
-     2
-   );
-
-   if(c!==null)growths.push(c);
- }
-
- if(a.length>=4){
-
-   const start=a[a.length-4];
-
-   const c=CAGR(
-     start.eps,
-     latestA.eps,
-     3
-   );
-
-   if(c!==null)growths.push(c);
- }
-
- if(a.length>=6){
-
-   const start=a[a.length-6];
-
-   const c=CAGR(
-     start.eps,
-     latestA.eps,
-     5
-   );
-
-   if(c!==null)growths.push(c);
- }
-
- let hist=0;
-
- if(growths.length){
-
-   hist=
-     growths.reduce((s,x)=>s+x,0)/
-     growths.length;
- }
-
- /*
- Sustainable growth:
- ROE × retention
- */
-
- const payout=
-   latestA.eps>0
-   ?Math.min(
-      .9,
-      Math.max(0,
-       (latestA.dividend||0)/
-       latestA.eps
-      )
-    )
-   :0;
-
- const roeGrowth=
-   sustainableROE(b)*
-   (1-payout);
-
-
- /*
- Blend historical growth + ROE-driven growth.
- */
- let estimate=
-   hist*.65+
-   roeGrowth*.35;
-
- /*
- Keep projections realistic.
- */
- estimate=Math.max(
-   -10,
-   Math.min(20,estimate)
- );
-
- return estimate;
-}
-
-
-/* =========================================================
-   HISTORICAL P/E
-========================================================= */
-
-function historicalPE(b){
-
- const a=annuals(b)
-   .filter(x=>x.price>0&&x.eps>0)
-   .slice(-5);
-
- if(!a.length)return 0;
-
- const vals=a.map(
-   x=>x.price/x.eps
- );
-
- vals.sort((x,z)=>x-z);
-
- const mid=Math.floor(vals.length/2);
-
- return vals.length%2
-   ?vals[mid]
-   :(vals[mid-1]+vals[mid])/2;
-}
-
-
-/* =========================================================
-   NORMALIZED EPS
-========================================================= */
-
-function normalizedEPS(b){
-
- const a=annuals(b)
-   .filter(x=>x.eps>0)
-   .slice(-5);
+ const a=records(bank);
 
  if(!a.length)
-   return ttmInfo(b).eps;
+  return null;
 
- /*
- Recent years receive slightly greater weight.
- */
- let weighted=0;
- let weights=0;
+ return [...a].sort(
+  (x,z)=>z.saved-x.saved
+ )[0];
 
- a.forEach((x,i)=>{
-
-   const w=i+1;
-
-   weighted+=x.eps*w;
-   weights+=w;
- });
-
- return weighted/weights;
 }
 
 
 /* =========================================================
-   FAIR P/B
+ LATEST THREE BANKS
 ========================================================= */
 
-function fairPB(b){
+function allLatest(){
 
- const roe=sustainableROE(b)/100;
- const ke=n("ke")/100;
- const g=n("g")/100;
+ let result={};
 
- if(!roe || ke<=g)
-   return 0;
+ for(const bank of Object.keys(BANKS)){
 
- return Math.max(
-   .5,
-   Math.min(4,
-     (roe-g)/(ke-g)
-   )
- );
+  result[bank]=latest(bank);
+
+ }
+
+ return result;
+
 }
 
 
 /* =========================================================
-   MAIN CALCULATION
+ MEDIAN
 ========================================================= */
 
-function calc(b){
+function median(values){
 
- const l=latestFundamentals(b);
+ const a=
+  values
+  .filter(x=>Number.isFinite(x)&&x>0)
+  .sort((x,z)=>x-z);
 
- if(!l)return null;
+ if(!a.length)
+  return 0;
 
- const currentInput=
-   parseFloat(
-     document.getElementById("currentPrice").value
-   )||0;
+ const mid=
+  Math.floor(a.length/2);
 
- const price=
-   currentInput>0
-   ?currentInput
-   :l.price;
+ return a.length%2
+  ?a[mid]
+  :(a[mid-1]+a[mid])/2;
 
- const ttm=ttmInfo(b);
-
- const eps=ttm.eps;
-
- const bvps=
-   l.bvps ||
-   annuals(b).at(-1)?.bvps ||
-   0;
-
- const dividend=ttmDividend(b);
-
- const pe=
-   eps>0
-   ?price/eps
-   :0;
-
- const pb=
-   bvps>0
-   ?price/bvps
-   :0;
-
- const dy=
-   price>0
-   ?dividend/price*100
-   :0;
-
- const avgROE=fiveYearROE(b);
-
- const susROE=sustainableROE(b);
-
- const fpb=fairPB(b);
-
- const fvPB=bvps*fpb;
-
- const normEPS=normalizedEPS(b);
-
- const histPE=historicalPE(b);
-
- /*
- Historical P/E is used where available.
- If insufficient data, derive a sensible P/E
- from ROE and cost of equity.
- */
-
- let fairPE=histPE;
-
- if(!fairPE){
-
-   fairPE=
-     Math.max(
-       6,
-       Math.min(
-         14,
-         fpb/(Math.max(
-           susROE/100,.01
-         ))
-       )
-     );
- }
-
- const fvPE=
-   normEPS*fairPE;
-
- const ke=n("ke")/100;
- const g=n("g")/100;
-
- const fvDDM=
-   dividend>0 && ke>g
-   ?dividend*(1+g)/(ke-g)
-   :0;
+}
 
 
- let wpb=n("wPB");
- let wpe=n("wPE");
- let wddm=n("wDDM");
+/* =========================================================
+ PEER MULTIPLES
+========================================================= */
 
- /*
- Normalize weights automatically.
- */
+function peerStats(bank){
 
- let usable=[];
- let values=[];
+ const latestData=
+  allLatest();
 
- if(fvPB>0){
-   usable.push(wpb);
-   values.push(fvPB);
- }
-
- if(fvPE>0){
-   usable.push(wpe);
-   values.push(fvPE);
- }
-
- if(fvDDM>0){
-   usable.push(wddm);
-   values.push(fvDDM);
- }
-
- const weightSum=
-   usable.reduce((s,x)=>s+x,0);
-
- let fair=0;
-
- if(weightSum){
-
-   const all=[
-     fvPB,
-     fvPE,
-     fvDDM
-   ];
-
-   const weights=[
-     fvPB>0?wpb:0,
-     fvPE>0?wpe:0,
-     fvDDM>0?wddm:0
-   ];
-
-   fair=
-     all.reduce(
-       (s,v,i)=>
-         s+v*weights[i],
-       0
-     )/weightSum;
- }
-
- const upside=
-   price>0
-   ?(fair/price-1)*100
-   :0;
+ let others=
+  Object.keys(BANKS)
+  .filter(b=>
+   b!==bank &&
+   latestData[b]
+  );
 
 
  /*
- =========================================================
- 1-YEAR PROJECTION
- =========================================================
+ If only one bank has data,
+ use its own historical/current multiple.
  */
 
- const growth=growthEstimate(b)/100;
+ const pE=
+  others
+  .map(b=>latestData[b].pe)
+  .filter(x=>x>0);
 
- const projectedEPS=
-   eps>0
-   ?eps*(1+growth)
-   :normEPS*(1+growth);
+ const pB=
+  others
+  .map(b=>latestData[b].pb)
+  .filter(x=>x>0);
 
-
- /*
- Forecast dividend using historical payout.
- */
-
- let payout=0;
-
- const a=annuals(b);
-
- if(a.length){
-
-   const last=a[a.length-1];
-
-   if(last.eps>0)
-     payout=
-       Math.max(
-         0,
-         Math.min(
-           .9,
-           (last.dividend||0)/last.eps
-         )
-       );
- }
-
- const projectedDividend=
-   projectedEPS*payout;
-
-
- /*
- Forecast BVPS using:
- BV + EPS - dividend
- */
-
- const projectedBVPS=
-   bvps+
-   projectedEPS-
-   projectedDividend;
-
-
- /*
- Future ROE
- */
-
- const projectedROE=
-   projectedBVPS>0
-   ?projectedEPS/projectedBVPS*100
-   :susROE;
-
-
- /*
- Future P/B
- */
-
- const futureROE=projectedROE/100;
-
- let futurePB=
-
-   ke>g
-   ?(futureROE-g)/(ke-g)
-   :fpb;
-
- futurePB=Math.max(
-   .5,
-   Math.min(4,futurePB)
- );
-
-
- const targetPB=
-   projectedBVPS*futurePB;
-
-
- /*
- Future P/E
- */
-
- let targetPE=
-   histPE>0
-   ?histPE
-   :fairPE;
-
- targetPE=Math.max(
-   6,
-   Math.min(16,targetPE)
- );
-
- const targetPEValue=
-   projectedEPS*targetPE;
-
-
- /*
- Future dividend valuation
- */
-
- const targetDDM=
-   projectedDividend>0 && ke>g
-   ?projectedDividend*(1+g)/(ke-g)
-   :0;
-
-
- /*
- Same weights as current fair value.
- */
-
- const targetValues=[
-   targetPB,
-   targetPEValue,
-   targetDDM
- ];
-
- const targetWeights=[
-   targetPB>0?wpb:0,
-   targetPEValue>0?wpe:0,
-   targetDDM>0?wddm:0
- ];
-
- const targetWeightSum=
-   targetWeights.reduce(
-     (s,x)=>s+x,0
-   );
-
- const target1Y=
-   targetWeightSum
-   ?
-   targetValues.reduce(
-     (s,v,i)=>
-       s+v*targetWeights[i],
-     0
-   )/targetWeightSum
-   :0;
-
-
- /*
- =========================================================
- 5-YEAR / 10-YEAR
- =========================================================
- */
-
- function futurePrice(years){
-
-   let e=eps||normEPS;
-   let book=bvps;
-
-   for(let i=0;i<years;i++){
-
-     const div=e*payout;
-
-     e=e*(1+growth);
-     book=book+e-div;
-   }
-
-   const futureROE=
-     book>0
-     ?e/book
-     :futureROE;
-
-   let mult=
-     (futureROE-g)/(ke-g);
-
-   mult=Math.max(
-     .5,
-     Math.min(4,mult)
-   );
-
-   const pbTarget=book*mult;
-
-   const peTarget=e*targetPE;
-
-   return(
-     pbTarget*.6+
-     peTarget*.4
-   );
- }
-
- const target5Y=
-   futurePrice(5);
-
- const target10Y=
-   futurePrice(10);
-
-
- const upside1Y=
-   price>0
-   ?(target1Y/price-1)*100
-   :0;
-
-
- let verdict=
-   upside1Y>=30
-   ?"STRONG BUY"
-   :upside1Y>=15
-   ?"BUY"
-   :upside1Y>=0
-   ?"HOLD"
-   :upside1Y>-20
-   ?"CAUTION"
-   :"OVERVALUED";
-
+ const yields=
+  others
+  .map(b=>latestData[b].divYield)
+  .filter(x=>x>0);
 
  return{
-   l,
-   price,
-   eps,
-   bvps,
-   dividend,
-   pe,
-   pb,
-   dy,
-   avgROE,
-   susROE,
-   fpb,
-   fvPB,
-   normEPS,
-   histPE,
-   fairPE,
-   fvPE,
-   fvDDM,
-   fair,
-   upside,
-   ttmSource:ttm.source,
-   growth,
-   growthPct:growth*100,
-   projectedEPS,
-   projectedDividend,
-   projectedBVPS,
-   projectedROE,
-   futurePB,
-   targetPB,
-   targetPE,
-   targetPEValue,
-   targetDDM,
-   target1Y,
-   upside1Y,
-   target5Y,
-   target10Y,
-   verdict
+
+  peerPE:
+   median(pE),
+
+  peerPB:
+   median(pB),
+
+  peerYield:
+   median(yields)
+
  };
 
 }
 
 
 /* =========================================================
-   RENDER CURRENT VALUATION
+ QUALITY NORMALIZATION
 ========================================================= */
 
-function renderBank(){
+function minMaxScore(value,values,higherBetter=true){
 
- const b=
-   document.getElementById("viewBank").value;
+ const valid=
+  values.filter(x=>Number.isFinite(x));
 
- const c=calc(b);
+ if(!valid.length)
+  return 50;
 
- const box=
-   document.getElementById("valuation");
+ const min=Math.min(...valid);
+ const max=Math.max(...valid);
 
- if(!c){
+ if(max===min)
+  return 50;
 
-   box.innerHTML=
-     "<p>No financial data saved for this bank.</p>";
+ let score=
+  (value-min)/(max-min)*100;
 
-   document.getElementById("targets").innerHTML="";
-   return;
- }
+ if(!higherBetter)
+  score=100-score;
 
- const cls=
-   c.upside>=15
-   ?"good"
-   :c.upside<-20
-   ?"bad"
-   :"warn";
+ return score;
 
- box.innerHTML=`
-
- <h3>Current Fundamentals</h3>
-
- <div class="grid3">
-
- <div class="metric">
- Current price<br>
- <b>Rs ${c.price.toFixed(2)}</b>
- </div>
-
- <div class="metric">
- TTM EPS<br>
- <b>Rs ${c.eps.toFixed(2)}</b>
- </div>
-
- <div class="metric">
- TTM P/E<br>
- <b>${c.pe?c.pe.toFixed(2)+"x":"—"}</b>
- </div>
-
- <div class="metric">
- P/B<br>
- <b>${c.pb?c.pb.toFixed(2)+"x":"—"}</b>
- </div>
-
- <div class="metric">
- Latest ROE<br>
- <b>${c.l.roe.toFixed(2)}%</b>
- </div>
-
- <div class="metric">
- 5Y average ROE<br>
- <b>${c.avgROE?c.avgROE.toFixed(2)+"%":"—"}</b>
- </div>
-
- <div class="metric">
- Sustainable ROE<br>
- <b>${c.susROE?c.susROE.toFixed(2)+"%":"—"}</b>
- </div>
-
- <div class="metric">
- Dividend yield<br>
- <b>${c.dy?c.dy.toFixed(2)+"%":"—"}</b>
- </div>
-
- <div class="metric">
- Historical P/E<br>
- <b>${c.histPE?c.histPE.toFixed(2)+"x":"—"}</b>
- </div>
-
- </div>
-
-
- <div class="source">
- <b>Data currently used:</b><br>
- Latest fundamentals: ${c.l.period}<br>
- TTM EPS calculation: ${c.ttmSource}<br>
- Historical data: ${annuals(b).length} annual
- + ${quarters(b).length} quarterly
- + ${cumulative(b).length} cumulative reports
- </div>
-
-
- <h3>Current Fair Value</h3>
-
- <div class="grid3">
-
- <div class="metric">
- P/B Fair Value<br>
- <b>Rs ${c.fvPB.toFixed(2)}</b>
- </div>
-
- <div class="metric">
- P/E Fair Value<br>
- <b>Rs ${c.fvPE.toFixed(2)}</b>
- </div>
-
- <div class="metric">
- Dividend Fair Value<br>
- <b>${c.fvDDM?("Rs "+c.fvDDM.toFixed(2)):"—"}</b>
- </div>
-
- </div>
-
- <br>
-
- <div class="metric">
- <span class="big">
- Current Fair Value: Rs ${c.fair.toFixed(2)}
- </span>
- </div>
-
- <div class="metric ${cls}">
- <span class="big">
- ${c.upside>=0?"+":""}${c.upside.toFixed(1)}%
- </span>
- vs current price<br>
- <b>${c.upside>=15?"UNDERVALUED":c.upside<-20?"OVERVALUED":"FAIRLY VALUED"}</b>
- </div>
-
- `;
 }
 
 
 /* =========================================================
-   FORWARD TARGETS
+ BANK CALCULATION
 ========================================================= */
 
-function renderTargets(){
+function calculate(bank){
 
- const b=
-   document.getElementById("viewBank").value;
+ const d=latest(bank);
 
- const c=calc(b);
+ if(!d)
+  return null;
 
- const box=
-   document.getElementById("targets");
 
- if(!c){
-   box.innerHTML="No data.";
-   return;
+ const peers=
+  allLatest();
+
+
+ /*
+ ============================
+ VALUATION
+ ============================
+ */
+
+ const pStats=
+  peerStats(bank);
+
+
+ /*
+ Fair price using peer P/E
+ */
+
+ let fairPE=0;
+
+ if(pStats.peerPE>0){
+
+  fairPE=
+   d.eps*pStats.peerPE;
+
  }
 
- const targetClass=
-   c.upside1Y>=15
-   ?"good"
-   :c.upside1Y<0
-   ?"bad"
-   :"warn";
 
- box.innerHTML=`
+ /*
+ Fair price using peer P/B
+ */
 
- <div class="notice">
- The projection is based on this bank's saved historical
- EPS/ROE/dividend record. It is not based only on the latest
- annual report.
- </div>
+ let fairPB=0;
 
- <br>
+ if(pStats.peerPB>0){
 
- <div class="grid3">
+  fairPB=
+   d.bvps*pStats.peerPB;
 
- <div class="target">
- <b>1-Year Target</b><br><br>
-
- <span class="big">
- Rs ${c.target1Y.toFixed(2)}
- </span>
-
- <br>
-
- <span class="${targetClass}">
- ${c.upside1Y>=0?"+":""}${c.upside1Y.toFixed(1)}%
- </span>
-
- expected return
- </div>
+ }
 
 
- <div class="target">
- <b>5-Year Target</b><br><br>
+ /*
+ Fair price using dividend yield
+ */
 
- <span class="big">
- Rs ${c.target5Y.toFixed(2)}
- </span>
+ let fairDividend=0;
 
- <br>
+ if(
+  pStats.peerYield>0 &&
+  d.divYield>0
+ ){
 
- From historical growth model
- </div>
+  /*
+   Dividend per share =
+   Current price × dividend yield
+  */
+
+  const dividendPerShare=
+   d.price*d.divYield/100;
 
 
- <div class="target">
- <b>10-Year Target</b><br><br>
+  /*
+   Fair price if the stock receives
+   peer median dividend yield
+  */
 
- <span class="big">
- Rs ${c.target10Y.toFixed(2)}
- </span>
+  fairDividend=
+   dividendPerShare/
+   (pStats.peerYield/100);
 
- <br>
+ }
 
- Long-term compounding model
- </div>
 
- </div>
+ /*
+ ============================
+ WEIGHTED FAIR VALUE
+ ============================
+ */
 
- <br>
+ const valuationInputs=[
+  fairPE,
+  fairPB,
+  fairDividend
+ ].filter(x=>x>0);
 
- <div class="grid3">
 
- <div class="metric">
- Estimated annual EPS growth<br>
- <b>${c.growthPct.toFixed(2)}%</b>
- </div>
+ let fairValue=0;
 
- <div class="metric">
- Projected next-year EPS<br>
- <b>Rs ${c.projectedEPS.toFixed(2)}</b>
- </div>
+ if(valuationInputs.length){
 
- <div class="metric">
- Projected next-year BVPS<br>
- <b>Rs ${c.projectedBVPS.toFixed(2)}</b>
- </div>
+  /*
+   P/E 40%
+   P/B 40%
+   Dividend 20%
+  */
 
- <div class="metric">
- Projected next-year ROE<br>
- <b>${c.projectedROE.toFixed(2)}%</b>
- </div>
+  let weighted=0;
+  let weight=0;
 
- <div class="metric">
- Target P/E<br>
- <b>${c.targetPE.toFixed(2)}x</b>
- </div>
+  if(fairPE>0){
 
- <div class="metric">
- Target P/B<br>
- <b>${c.futurePB.toFixed(2)}x</b>
- </div>
+   weighted+=fairPE*.40;
+   weight+=.40;
 
- </div>
+  }
 
- <br>
+  if(fairPB>0){
 
- <div class="metric ${targetClass}">
- <span class="big">${c.verdict}</span><br>
- 1-year target versus current market price
- </div>
+   weighted+=fairPB*.40;
+   weight+=.40;
 
- <div class="small">
- Growth is constrained to a realistic range and combines
- historical EPS growth with ROE-based sustainable growth.
- The model should be updated whenever a new quarterly result
- is announced.
- </div>
+  }
 
- `;
+  if(fairDividend>0){
+
+   weighted+=fairDividend*.20;
+   weight+=.20;
+
+  }
+
+  fairValue=
+   weighted/weight;
+
+ }
+
+
+ /*
+ ============================
+ VALUATION SCORE
+ ============================
+ */
+
+ const currentVsFair=
+  fairValue>0
+  ?fairValue/d.price
+  :1;
+
+
+ /*
+ >1 means cheaper than fair value.
+ */
+
+ let valuationScore=
+  (currentVsFair-0.75)/
+  (1.50-0.75)*100;
+
+
+ valuationScore=
+  Math.max(
+   0,
+   Math.min(100,valuationScore)
+  );
+
+
+ /*
+ ============================
+ PROFITABILITY SCORE
+ ============================
+ */
+
+ const roaValues=
+  Object.keys(BANKS)
+  .map(b=>
+   latest(b)?.roa||0
+  );
+
+ const profitabilityScore=
+  minMaxScore(
+   d.roa,
+   roaValues,
+   true
+  );
+
+
+ /*
+ Dividend gets part of profitability/
+ shareholder return score.
+ */
+
+ const dividendValues=
+  Object.keys(BANKS)
+  .map(b=>
+   latest(b)?.divYield||0
+  );
+
+ const dividendScore=
+  minMaxScore(
+   d.divYield,
+   dividendValues,
+   true
+  );
+
+
+ const finalProfitScore=
+  profitabilityScore*.70+
+  dividendScore*.30;
+
+
+ /*
+ ============================
+ FINANCIAL STRENGTH
+ ============================
+ */
+
+ const solvencyValues=
+  Object.keys(BANKS)
+  .map(b=>
+   latest(b)?.solvency||0
+  );
+
+ const equityAssetValues=
+  Object.keys(BANKS)
+  .map(b=>
+   latest(b)?.equityAsset||0
+  );
+
+ const cashDepositValues=
+  Object.keys(BANKS)
+  .map(b=>
+   latest(b)?.cashDeposit||0
+  );
+
+
+ const solvencyScore=
+  minMaxScore(
+   d.solvency,
+   solvencyValues,
+   true
+  );
+
+ const equityAssetScore=
+  minMaxScore(
+   d.equityAsset,
+   equityAssetValues,
+   true
+  );
+
+ const cashScore=
+  minMaxScore(
+   d.cashDeposit,
+   cashDepositValues,
+   true
+  );
+
+
+ const strengthScore=
+  solvencyScore*.50+
+  equityAssetScore*.30+
+  cashScore*.20;
+
+
+ /*
+ ============================
+ FINAL UNDERVALUATION SCORE
+ ============================
+ */
+
+ const settings=getSettings();
+
+ const totalWeight=
+  settings.valuation+
+  settings.profit+
+  settings.strength;
+
+
+ const finalScore=
+ (
+  valuationScore*settings.valuation+
+  finalProfitScore*settings.profit+
+  strengthScore*settings.strength
+ )/totalWeight;
+
+
+ /*
+ ============================
+ UPSIDE
+ ============================
+ */
+
+ const upside=
+  fairValue>0
+  ?(fairValue/d.price-1)*100
+  :0;
+
+
+ /*
+ ============================
+ VALUATION GAP
+ ============================
+ */
+
+ const peDiscount=
+  pStats.peerPE>0
+  ?(1-d.pe/pStats.peerPE)*100
+  :0;
+
+ const pbDiscount=
+  pStats.peerPB>0
+  ?(1-d.pb/pStats.peerPB)*100
+  :0;
+
+ const yieldPremium=
+  pStats.peerYield>0
+  ?(d.divYield/pStats.peerYield-1)*100
+  :0;
+
+
+ /*
+ ============================
+ VERDICT
+ ============================
+ */
+
+ let verdict;
+
+ if(
+  finalScore>=75 &&
+  upside>=20
+ ){
+
+  verdict="STRONGEST VALUE";
+
+ }else if(
+  finalScore>=60 &&
+  upside>=10
+ ){
+
+  verdict="UNDERVALUED";
+
+ }else if(
+  finalScore>=45
+ ){
+
+  verdict="FAIR";
+
+ }else{
+
+  verdict="EXPENSIVE";
+
+ }
+
+
+ return{
+
+  d,
+
+  peerPE:pStats.peerPE,
+  peerPB:pStats.peerPB,
+  peerYield:pStats.peerYield,
+
+  fairPE,
+  fairPB,
+  fairDividend,
+  fairValue,
+
+  valuationScore,
+  profitabilityScore:finalProfitScore,
+  strengthScore,
+
+  finalScore,
+  upside,
+
+  peDiscount,
+  pbDiscount,
+  yieldPremium,
+
+  verdict
+
+ };
+
 }
 
 
 /* =========================================================
-   COMPARISON
+ RANKING
+========================================================= */
+
+function rankings(){
+
+ const arr=[];
+
+ for(const bank of Object.keys(BANKS)){
+
+  const c=
+   calculate(bank);
+
+  if(c){
+
+   arr.push({
+    bank:bank,
+    calc:c
+   });
+
+  }
+
+ }
+
+ arr.sort(
+  (a,b)=>
+   b.calc.finalScore-
+   a.calc.finalScore
+ );
+
+ return arr;
+
+}
+
+
+/* =========================================================
+ MAIN COMPARISON
 ========================================================= */
 
 function renderComparison(){
 
- let h="";
+ const rank=
+  rankings();
 
- for(const b of Object.keys(BANKS)){
+ const box=
+  document.getElementById(
+   "mainComparison"
+  );
 
-   const c=calc(b);
 
-   if(!c){
+ if(rank.length<3){
 
-     h+=`
-     <tr>
-       <td><b>${b}</b></td>
-       <td colspan="10">No data</td>
-     </tr>`;
+  box.innerHTML=`
 
-     continue;
-   }
+  <div class="notice">
 
-   h+=`
+  Enter TTM data for all three banks:
+  MEBL, BIPL and FABL.
 
-   <tr>
+  <br><br>
 
-   <td><b>${b}</b></td>
+  Currently available:
+  <b>${rank.length}/3</b>
 
-   <td>Rs ${c.price.toFixed(0)}</td>
+  </div>`;
 
-   <td>${c.eps.toFixed(2)}</td>
+  return;
 
-   <td>${c.pe.toFixed(1)}x</td>
-
-   <td>${c.pb.toFixed(2)}x</td>
-
-   <td>${c.l.roe.toFixed(1)}%</td>
-
-   <td>${c.avgROE.toFixed(1)}%</td>
-
-   <td>Rs ${c.fair.toFixed(0)}</td>
-
-   <td>Rs ${c.target1Y.toFixed(0)}</td>
-
-   <td class="${
-     c.upside1Y>=15
-     ?"good"
-     :c.upside1Y<0
-     ?"bad"
-     :"warn"
-   }">
-
-   ${c.upside1Y>=0?"+":""}
-   ${c.upside1Y.toFixed(0)}%
-
-   </td>
-
-   <td>${c.verdict}</td>
-
-   </tr>`;
  }
 
- document.getElementById(
-   "comparison"
- ).innerHTML=h;
+
+ let html="";
+
+ rank.forEach((item,index)=>{
+
+  const c=item.calc;
+  const d=c.d;
+
+  const rowClass=
+   index===0
+   ?"rank1"
+   :index===1
+   ?"rank2"
+   :"rank3";
+
+
+  html+=`
+
+  <tr class="${rowClass}">
+
+  <td>
+   <b>${index+1}</b>
+  </td>
+
+  <td>
+   <b>${item.bank}</b>
+  </td>
+
+  <td>
+   Rs ${d.price.toFixed(2)}
+  </td>
+
+  <td>
+   ${d.pe.toFixed(2)}x
+  </td>
+
+  <td>
+   ${d.pb.toFixed(2)}x
+  </td>
+
+  <td>
+   ${d.divYield.toFixed(2)}%
+  </td>
+
+  <td>
+   ${d.roa.toFixed(2)}%
+  </td>
+
+  <td>
+   Rs ${c.fairValue.toFixed(2)}
+  </td>
+
+  <td class="${
+   c.upside>=0
+   ?"good"
+   :"bad"
+  }">
+
+   ${c.upside>=0?"+":""}
+   ${c.upside.toFixed(1)}%
+
+  </td>
+
+  <td>
+   <span class="${
+    c.verdict==="EXPENSIVE"
+    ?"verdict avoid"
+    :c.verdict==="FAIR"
+    ?"verdict hold"
+    :"verdict buy"
+   }">
+
+   ${c.verdict}
+
+   </span>
+  </td>
+
+  <td class="score">
+   ${c.finalScore.toFixed(0)}
+  </td>
+
+  </tr>
+
+  `;
+
+ });
+
+
+ html=`
+
+ <div class="notice">
+
+ <b>Best undervalued stock:</b>
+ ${rank[0].bank}
+
+ <br>
+
+ The ranking is relative to MEBL, BIPL and FABL.
+ It does not simply choose the stock with the lowest P/E.
+
+ </div>
+
+ <br>
+
+ <div style="overflow-x:auto">
+
+ <table>
+
+ <thead>
+
+ <tr>
+ <th>Rank</th>
+ <th>Bank</th>
+ <th>Price</th>
+ <th>P/E</th>
+ <th>P/B</th>
+ <th>Yield</th>
+ <th>ROA</th>
+ <th>Fair Value</th>
+ <th>Upside</th>
+ <th>Verdict</th>
+ <th>Score</th>
+ </tr>
+
+ </thead>
+
+ <tbody>
+
+ ${html}
+
+ </tbody>
+
+ </table>
+
+ </div>
+
+ `;
+
+ box.innerHTML=html;
+
 }
 
 
 /* =========================================================
-   HISTORY
+ DETAIL
+========================================================= */
+
+function renderDetail(){
+
+ const bank=
+  document.getElementById(
+   "viewBank"
+  ).value;
+
+ const c=
+  calculate(bank);
+
+ const box=
+  document.getElementById(
+   "detail"
+  );
+
+
+ if(!c){
+
+  box.innerHTML=
+   "No TTM data saved for this bank.";
+
+  return;
+
+ }
+
+
+ box.innerHTML=`
+
+ <h3>${bank} — ${BANKS[bank]}</h3>
+
+ <div class="grid3">
+
+ <div class="metric">
+ Current Price<br>
+ <b>Rs ${c.d.price.toFixed(2)}</b>
+ </div>
+
+ <div class="metric">
+ TTM EPS<br>
+ <b>Rs ${c.d.eps.toFixed(2)}</b>
+ </div>
+
+ <div class="metric">
+ P/E<br>
+ <b>${c.d.pe.toFixed(2)}x</b>
+ </div>
+
+ <div class="metric">
+ P/B<br>
+ <b>${c.d.pb.toFixed(2)}x</b>
+ </div>
+
+ <div class="metric">
+ Dividend Yield<br>
+ <b>${c.d.divYield.toFixed(2)}%</b>
+ </div>
+
+ <div class="metric">
+ ROA<br>
+ <b>${c.d.roa.toFixed(2)}%</b>
+ </div>
+
+ <div class="metric">
+ BVPS<br>
+ <b>Rs ${c.d.bvps.toFixed(2)}</b>
+ </div>
+
+ <div class="metric">
+ Solvency Ratio<br>
+ <b>${c.d.solvency.toFixed(2)}%</b>
+ </div>
+
+ <div class="metric">
+ Equity / Asset<br>
+ <b>${c.d.equityAsset.toFixed(2)}%</b>
+ </div>
+
+ </div>
+
+
+ <h3>Relative Valuation</h3>
+
+ <div class="grid3">
+
+ <div class="metric">
+ Peer Median P/E<br>
+ <b>${c.peerPE.toFixed(2)}x</b>
+ </div>
+
+ <div class="metric">
+ Peer Median P/B<br>
+ <b>${c.peerPB.toFixed(2)}x</b>
+ </div>
+
+ <div class="metric">
+ Peer Median Dividend Yield<br>
+ <b>${c.peerYield.toFixed(2)}%</b>
+ </div>
+
+ </div>
+
+
+ <br>
+
+
+ <div class="grid3">
+
+ <div class="metric">
+ P/E Fair Value<br>
+ <b>Rs ${c.fairPE.toFixed(2)}</b>
+ </div>
+
+ <div class="metric">
+ P/B Fair Value<br>
+ <b>Rs ${c.fairPB.toFixed(2)}</b>
+ </div>
+
+ <div class="metric">
+ Dividend Fair Value<br>
+ <b>Rs ${c.fairDividend.toFixed(2)}</b>
+ </div>
+
+ </div>
+
+
+ <br>
+
+
+ <div class="metric">
+
+ <span class="big">
+ Fair Value: Rs ${c.fairValue.toFixed(2)}
+ </span>
+
+ <br><br>
+
+ Current Price:
+ <b>Rs ${c.d.price.toFixed(2)}</b>
+
+ <br>
+
+ Expected re-rating upside:
+
+ <b class="${
+  c.upside>=0
+  ?"good"
+  :"bad"
+ }">
+
+ ${c.upside>=0?"+":""}
+ ${c.upside.toFixed(1)}%
+
+ </b>
+
+ </div>
+
+
+ <br>
+
+
+ <h3>Undervaluation Score</h3>
+
+
+ <div class="grid3">
+
+ <div class="metric">
+ Valuation Score<br>
+
+ <b>
+ ${c.valuationScore.toFixed(0)}/100
+ </b>
+
+ </div>
+
+ <div class="metric">
+ Profitability Score<br>
+
+ <b>
+ ${c.profitabilityScore.toFixed(0)}/100
+ </b>
+
+ </div>
+
+ <div class="metric">
+ Financial Strength<br>
+
+ <b>
+ ${c.strengthScore.toFixed(0)}/100
+ </b>
+
+ </div>
+
+ </div>
+
+
+ <br>
+
+
+ <div class="metric">
+
+ <span class="big">
+ Overall Score:
+ ${c.finalScore.toFixed(0)}/100
+ </span>
+
+ <br><br>
+
+ <span class="${
+  c.finalScore>=60
+  ?"good"
+  :"warn"
+ }">
+
+ <b>${c.verdict}</b>
+
+ </span>
+
+ </div>
+
+
+ <br>
+
+
+ <h3>Why this bank is ranked this way</h3>
+
+ <table>
+
+ <tr>
+ <th>Indicator</th>
+ <th>${bank}</th>
+ <th>Peer Median</th>
+ <th>Difference</th>
+ </tr>
+
+ <tr>
+ <td>P/E</td>
+ <td>${c.d.pe.toFixed(2)}x</td>
+ <td>${c.peerPE.toFixed(2)}x</td>
+ <td>${c.peDiscount.toFixed(1)}%</td>
+ </tr>
+
+ <tr>
+ <td>P/B</td>
+ <td>${c.d.pb.toFixed(2)}x</td>
+ <td>${c.peerPB.toFixed(2)}x</td>
+ <td>${c.pbDiscount.toFixed(1)}%</td>
+ </tr>
+
+ <tr>
+ <td>Dividend Yield</td>
+ <td>${c.d.divYield.toFixed(2)}%</td>
+ <td>${c.peerYield.toFixed(2)}%</td>
+ <td>${c.yieldPremium.toFixed(1)}%</td>
+ </tr>
+
+ </table>
+
+
+ <br>
+
+
+ <div class="small">
+
+ Higher P/E/P/B discount and higher dividend yield generally
+ improve the relative valuation score. Higher ROA, solvency,
+ equity/assets and cash/deposit improve the quality/strength
+ scores.
+
+ </div>
+
+ `;
+
+}
+
+
+/* =========================================================
+ HISTORY
 ========================================================= */
 
 function renderHistory(){
 
- const b=
-   document.getElementById("historyBank").value;
+ const bank=
+  document.getElementById(
+   "historyBank"
+  ).value;
 
  const a=
-   [...recs(b)].reverse();
+  [...records(bank)].reverse();
 
- document.getElementById(
+
+ const tbody=
+  document.getElementById(
    "history"
- ).innerHTML=
+  );
 
- a.length
 
- ?a.map((r,i)=>{
+ if(!a.length){
 
-   const actualIndex=
-     recs(b).indexOf(r);
+  tbody.innerHTML=`
+   <tr>
+    <td colspan="10">
+     No saved TTM records.
+    </td>
+   </tr>
+  `;
+
+  return;
+
+ }
+
+
+ tbody.innerHTML=
+  a.map(r=>{
+
+   const index=
+    records(bank).indexOf(r);
 
    return`
 
@@ -1780,187 +1776,247 @@ function renderHistory(){
 
    <td>${r.period}</td>
 
-   <td>${r.type}</td>
+   <td>Rs ${r.price.toFixed(2)}</td>
 
-   <td>${r.price}</td>
+   <td>${r.eps.toFixed(2)}</td>
 
-   <td>${r.eps}</td>
+   <td>${r.pe.toFixed(2)}x</td>
 
-   <td>${r.bvps}</td>
+   <td>${r.pb.toFixed(2)}x</td>
 
-   <td>${r.roe}%</td>
+   <td>${r.divYield.toFixed(2)}%</td>
 
-   <td>${r.dividend}</td>
+   <td>${r.roa.toFixed(2)}%</td>
+
+   <td>${r.bvps.toFixed(2)}</td>
+
+   <td>${r.solvency.toFixed(2)}%</td>
 
    <td>
+
    <button
    class="danger"
-   onclick="del('${b}',${actualIndex})">
+   onclick="deleteRecord('${bank}',${index})">
+
    X
+
    </button>
+
    </td>
 
-   </tr>`;
+   </tr>
 
- }).join("")
+   `;
 
- :`
- <tr>
- <td colspan="8">No saved records</td>
- </tr>`;
+  }).join("");
+
 }
 
 
 /* =========================================================
-   DELETE
+ DELETE RECORD
 ========================================================= */
 
-function del(b,i){
+function deleteRecord(bank,index){
 
- if(confirm("Delete this report?")){
+ if(
+  confirm(
+   "Delete this TTM record?"
+  )
+ ){
 
-   data[b].splice(i,1);
+  database[bank].splice(
+   index,1
+  );
 
-   db();
+  db();
 
-   renderAll();
+  renderAll();
+
  }
+
 }
 
 
 /* =========================================================
-   EXPORT
+ BACKUP
 ========================================================= */
 
 function exportData(){
 
  db();
 
- const blob=new Blob(
-   [JSON.stringify(saved,null,2)],
+ const blob=
+  new Blob(
+   [JSON.stringify(
+    database,
+    null,
+    2
+   )],
    {type:"application/json"}
- );
+  );
 
- const a=document.createElement("a");
+ const a=
+  document.createElement("a");
 
  a.href=
-   URL.createObjectURL(blob);
+  URL.createObjectURL(blob);
 
  a.download=
-   "PSX-Islamic-Banks-Complete-Backup.json";
+  "PSX-TTM-Bank-Backup.json";
 
  a.click();
+
 }
 
 
 /* =========================================================
-   IMPORT
+ IMPORT
 ========================================================= */
 
-function importData(e){
+function importData(event){
 
- const f=e.target.files[0];
+ const file=
+  event.target.files[0];
 
- if(!f)return;
+ if(!file)return;
 
- const r=new FileReader();
+ const reader=
+  new FileReader();
 
- r.onload=()=>{
+ reader.onload=()=>{
 
-   try{
+  try{
 
-     const x=
-       JSON.parse(r.result);
+   const x=
+    JSON.parse(reader.result);
 
-     /*
-      New backup
-     */
 
-     if(x.data &&
-        x.data.MEBL &&
-        x.data.BIPL &&
-        x.data.FABL){
+   if(
+    !x.MEBL ||
+    !x.BIPL ||
+    !x.FABL
+   ){
 
-       data=x.data;
-
-     }
-
-     /*
-      Old backup compatibility
-     */
-
-     else if(
-       x.MEBL &&
-       x.BIPL &&
-       x.FABL
-     ){
-
-       data=x;
-
-     }
-
-     else{
-
-       throw new Error("Invalid");
-     }
-
-     db();
-
-     renderAll();
-
-     alert("Complete backup restored.");
-
-   }catch(err){
-
-     alert("Invalid backup file.");
+    throw new Error(
+     "Invalid backup"
+    );
 
    }
 
- };
 
- r.readAsText(f);
-}
+   database=x;
 
+   if(!database.settings){
 
-/* =========================================================
-   DELETE ALL
-========================================================= */
+    database.settings={
+     valuation:60,
+     profit:20,
+     strength:20
+    };
 
-function clearAll(){
+   }
 
- if(confirm(
-   "Delete ALL MEBL, BIPL and FABL historical data?"
- )){
-
-   data={
-     MEBL:[],
-     BIPL:[],
-     FABL:[]
-   };
 
    db();
 
    renderAll();
- }
+
+   alert(
+    "Complete backup restored."
+   );
+
+
+  }catch(e){
+
+   alert(
+    "Invalid backup file."
+   );
+
+  }
+
+ };
+
+
+ reader.readAsText(file);
+
 }
 
 
 /* =========================================================
-   RENDER EVERYTHING
+ DELETE ALL
+========================================================= */
+
+function clearAll(){
+
+ if(
+  confirm(
+   "Delete ALL saved MEBL, BIPL and FABL TTM data?"
+  )
+ ){
+
+  database={
+   MEBL:[],
+   BIPL:[],
+   FABL:[],
+   settings:{
+    valuation:60,
+    profit:20,
+    strength:20
+   }
+  };
+
+  db();
+
+  renderAll();
+
+ }
+
+}
+
+
+/* =========================================================
+ SETTINGS SAVE
+========================================================= */
+
+function saveSettings(){
+
+ database.settings={
+  valuation:n("valuationWeight"),
+  profit:n("profitWeight"),
+  strength:n("strengthWeight")
+ };
+
+ db();
+
+}
+
+
+/* =========================================================
+ RENDER ALL
 ========================================================= */
 
 function renderAll(){
 
- renderBank();
- renderTargets();
+ saveSettings();
+
  renderComparison();
+
+ renderDetail();
+
  renderHistory();
+
 }
 
 
 /* =========================================================
-   START
+ START
 ========================================================= */
+
+document.getElementById(
+ "period"
+).value="TTM 2026";
+
 
 renderAll();
 
