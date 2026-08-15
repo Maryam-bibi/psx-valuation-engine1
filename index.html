@@ -1,90 +1,678 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
-  <title>PSX Valuation Engine</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>PSX Valuation Engine</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f3f4f6;
+  color:#111827;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:18px;
+}
+header{
+  background:#111827;
+  color:white;
+  padding:24px 20px;
+  border-radius:18px;
+  margin-bottom:18px;
+}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:2px;
+  opacity:.7;
+  font-weight:bold;
+}
+h1{
+  margin:7px 0;
+  font-size:28px;
+}
+.sub{
+  margin:0;
+  color:#d1d5db;
+}
+.card{
+  background:white;
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 3px 12px rgba(0,0,0,.06);
+}
+h2{
+  margin:0 0 14px;
+  font-size:20px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.field.full{
+  grid-column:1/-1;
+}
+label{
+  font-size:13px;
+  font-weight:bold;
+  color:#374151;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  font-size:16px;
+  background:white;
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:13px 18px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.primary{
+  width:100%;
+  background:#111827;
+  color:white;
+  margin-top:14px;
+}
+.secondary{
+  background:#e5e7eb;
+  color:#111827;
+}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.metric{
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:14px;
+}
+.metric .title{
+  font-size:12px;
+  color:#6b7280;
+  margin-bottom:6px;
+}
+.metric .value{
+  font-size:22px;
+  font-weight:bold;
+}
+.result{
+  text-align:center;
+  padding:20px;
+  border-radius:14px;
+  background:#f9fafb;
+}
+.rating{
+  font-size:28px;
+  font-weight:bold;
+  margin:8px 0;
+}
+.buy{color:#047857}
+.hold{color:#b45309}
+.avoid{color:#b91c1c}
+.table{
+  width:100%;
+  border-collapse:collapse;
+}
+.table td{
+  padding:10px 4px;
+  border-bottom:1px solid #e5e7eb;
+}
+.table td:last-child{
+  text-align:right;
+  font-weight:bold;
+}
+.note{
+  font-size:12px;
+  color:#6b7280;
+  line-height:1.5;
+}
+.footer{
+  text-align:center;
+  color:#6b7280;
+  font-size:12px;
+  padding:8px 0 20px;
+}
+
+@media(max-width:650px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+  .field.full{
+    grid-column:auto;
+  }
+  .metrics{
+    grid-template-columns:1fr 1fr;
+  }
+  h1{
+    font-size:24px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <div>
-      <div class="eyebrow">PSX INVESTING</div>
-      <h1>Valuation Engine</h1>
-      <p class="sub">Sector-specific valuation, scenarios and long-term returns.</p>
+
+<div class="container">
+
+<header>
+  <div class="eyebrow">PSX INVESTING</div>
+  <h1>Valuation Engine</h1>
+  <p class="sub">Sector-aware value estimation for long-term investors</p>
+</header>
+
+<div class="card">
+  <h2>Company Inputs</h2>
+
+  <div class="grid">
+
+    <div class="field">
+      <label>Stock Ticker</label>
+      <input id="ticker" type="text" placeholder="e.g. MARI">
     </div>
-    <button id="resetBtn" class="ghost">Reset</button>
-  </header>
 
-  <main>
-    <section class="card">
-      <div class="row two">
-        <label>Stock / ticker
-          <input id="ticker" value="FABL" maxlength="12">
-        </label>
-        <label>Sector
-          <select id="sector">
-            <option value="banking">Banking</option>
-            <option value="oilgas">Oil & Gas</option>
-            <option value="fertilizer">Fertilizer</option>
-            <option value="technology">Technology</option>
-            <option value="cement">Cement</option>
-            <option value="auto">Auto / Auto Parts</option>
-          </select>
-        </label>
-      </div>
-      <div class="source-note">
-        Prototype mode: financial inputs are editable. Live data integration is intentionally separated from the valuation engine.
-      </div>
-    </section>
+    <div class="field">
+      <label>Sector</label>
+      <select id="sector">
+        <option value="oil">Oil & Gas</option>
+        <option value="bank">Banking</option>
+        <option value="fertilizer">Fertilizer</option>
+        <option value="tech">Technology</option>
+        <option value="food">Food / Consumer</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
 
-    <section class="card">
-      <h2>Core inputs</h2>
-      <div id="inputs"></div>
-    </section>
+    <div class="field">
+      <label>Current Price (Rs)</label>
+      <input id="price" type="number" step="0.01" placeholder="100">
+    </div>
 
-    <section class="card">
-      <h2>Valuation snapshot</h2>
-      <div id="snapshot" class="metric-grid"></div>
-    </section>
+    <div class="field">
+      <label>TTM EPS (Rs)</label>
+      <input id="eps" type="number" step="0.01" placeholder="10">
+    </div>
 
-    <section class="card">
-      <h2>Scenario engine</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Scenario</th>
-              <th>Key assumption</th>
-              <th>1Y return</th>
-              <th>5Y CAGR</th>
-              <th>10Y CAGR</th>
-              <th>10Y value</th>
-            </tr>
-          </thead>
-          <tbody id="scenarios"></tbody>
-        </table>
-      </div>
-    </section>
+    <div class="field">
+      <label>Book Value / Share (Rs)</label>
+      <input id="bvps" type="number" step="0.01" placeholder="50">
+    </div>
 
-    <section class="card">
-      <h2>Investment decision</h2>
-      <div id="verdict"></div>
-    </section>
+    <div class="field">
+      <label>Expected EPS Growth (%)</label>
+      <input id="growth" type="number" step="0.1" placeholder="10">
+    </div>
 
-    <section class="card">
-      <h2>How this model works</h2>
-      <div id="modelNotes"></div>
-    </section>
-  </main>
+    <div class="field">
+      <label>Dividend / Share (Rs)</label>
+      <input id="dividend" type="number" step="0.01" placeholder="5">
+    </div>
 
-  <footer>
-    <span>PSX Valuation Engine v1</span>
-    <span id="stamp"></span>
-  </footer>
+    <div class="field">
+      <label>Margin of Safety (%)</label>
+      <input id="mos" type="number" step="1" value="20">
+    </div>
 
-  <script src="app.js"></script>
+  </div>
+
+  <button class="primary" onclick="calculate()">CALCULATE VALUATION</button>
+  <button class="secondary" onclick="resetApp()" style="width:100%;margin-top:10px;">RESET</button>
+</div>
+
+
+<div class="card">
+  <h2>Market Metrics</h2>
+
+  <div class="metrics">
+
+    <div class="metric">
+      <div class="title">P/E</div>
+      <div class="value" id="pe">—</div>
+    </div>
+
+    <div class="metric">
+      <div class="title">P/B</div>
+      <div class="value" id="pb">—</div>
+    </div>
+
+    <div class="metric">
+      <div class="title">Dividend Yield</div>
+      <div class="value" id="yield">—</div>
+    </div>
+
+    <div class="metric">
+      <div class="title">Growth</div>
+      <div class="value" id="growthDisplay">—</div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="card">
+  <h2>Fair Value</h2>
+
+  <table class="table">
+
+    <tr>
+      <td>Fair Value — P/E Method</td>
+      <td id="peFair">—</td>
+    </tr>
+
+    <tr>
+      <td>Fair Value — P/B Method</td>
+      <td id="pbFair">—</td>
+    </tr>
+
+    <tr>
+      <td>Combined Fair Value</td>
+      <td id="combinedFair">—</td>
+    </tr>
+
+    <tr>
+      <td>Buy Price After Margin of Safety</td>
+      <td id="buyPrice">—</td>
+    </tr>
+
+  </table>
+</div>
+
+
+<div class="card">
+  <h2>Investment Rating</h2>
+
+  <div class="result">
+
+    <div class="note">Calculated from current price versus estimated fair value</div>
+
+    <div id="rating" class="rating">—</div>
+
+    <div id="upside" class="note">—</div>
+
+  </div>
+</div>
+
+
+<div class="card">
+  <h2>Sector Assumptions</h2>
+
+  <table class="table">
+
+    <tr>
+      <td>Selected Sector</td>
+      <td id="sectorName">—</td>
+    </tr>
+
+    <tr>
+      <td>Reference Fair P/E</td>
+      <td id="refPE">—</td>
+    </tr>
+
+    <tr>
+      <td>Reference Fair P/B</td>
+      <td id="refPB">—</td>
+    </tr>
+
+  </table>
+
+  <p class="note">
+    These are starting assumptions, not automatic truth. Actual fair value should
+    be adjusted for earnings quality, debt, cyclicality, ROE, cash flow,
+    dividend sustainability and future growth.
+  </p>
+</div>
+
+
+<div class="card">
+  <h2>5-Year Scenario</h2>
+
+  <div class="grid">
+
+    <div class="field">
+      <label>Bear Growth (%)</label>
+      <input id="bearGrowth" type="number" value="5">
+    </div>
+
+    <div class="field">
+      <label>Base Growth (%)</label>
+      <input id="baseGrowth" type="number" value="10">
+    </div>
+
+    <div class="field">
+      <label>Bull Growth (%)</label>
+      <input id="bullGrowth" type="number" value="15">
+    </div>
+
+  </div>
+
+  <button class="primary" onclick="scenario()">RUN 5-YEAR SCENARIO</button>
+
+  <table class="table" style="margin-top:14px;">
+
+    <tr>
+      <td>Bear Case Price</td>
+      <td id="bearPrice">—</td>
+    </tr>
+
+    <tr>
+      <td>Base Case Price</td>
+      <td id="basePrice">—</td>
+    </tr>
+
+    <tr>
+      <td>Bull Case Price</td>
+      <td id="bullPrice">—</td>
+    </tr>
+
+  </table>
+
+</div>
+
+
+<div class="footer">
+  PSX Valuation Engine • For valuation analysis, not automatic financial advice
+</div>
+
+</div>
+
+
+<script>
+
+const assumptions = {
+
+  oil: {
+    name:"Oil & Gas",
+    pe:8,
+    pb:1.4
+  },
+
+  bank: {
+    name:"Banking",
+    pe:8,
+    pb:1.0
+  },
+
+  fertilizer: {
+    name:"Fertilizer",
+    pe:10,
+    pb:2.0
+  },
+
+  tech: {
+    name:"Technology",
+    pe:14,
+    pb:2.5
+  },
+
+  food: {
+    name:"Food / Consumer",
+    pe:15,
+    pb:2.5
+  },
+
+  other: {
+    name:"Other",
+    pe:10,
+    pb:1.5
+  }
+
+};
+
+
+function number(id){
+
+  return parseFloat(document.getElementById(id).value) || 0;
+
+}
+
+
+function money(value){
+
+  if(!isFinite(value)) return "—";
+
+  return "Rs " + value.toFixed(2);
+
+}
+
+
+function calculate(){
+
+  const price = number("price");
+  const eps = number("eps");
+  const bvps = number("bvps");
+  const growth = number("growth");
+  const dividend = number("dividend");
+  const mos = number("mos");
+
+  const sector = document.getElementById("sector").value;
+  const ref = assumptions[sector];
+
+  if(price <= 0 || eps <= 0 || bvps <= 0){
+
+    alert("Enter Current Price, EPS and Book Value/Share.");
+    return;
+
+  }
+
+
+  const pe = price / eps;
+
+  const pb = price / bvps;
+
+  const divYield = dividend > 0
+    ? (dividend / price) * 100
+    : 0;
+
+
+  const peFair = eps * ref.pe;
+
+  const pbFair = bvps * ref.pb;
+
+
+  /*
+    Weighted valuation:
+    P/E receives 60%
+    P/B receives 40%
+  */
+
+  const combined = (peFair * 0.60) + (pbFair * 0.40);
+
+  const buyPrice = combined * (1 - mos/100);
+
+  const upside = ((combined / price) - 1) * 100;
+
+
+  document.getElementById("pe").textContent =
+    pe.toFixed(2) + "x";
+
+  document.getElementById("pb").textContent =
+    pb.toFixed(2) + "x";
+
+  document.getElementById("yield").textContent =
+    divYield.toFixed(2) + "%";
+
+  document.getElementById("growthDisplay").textContent =
+    growth.toFixed(1) + "%";
+
+
+  document.getElementById("peFair").textContent =
+    money(peFair);
+
+  document.getElementById("pbFair").textContent =
+    money(pbFair);
+
+  document.getElementById("combinedFair").textContent =
+    money(combined);
+
+  document.getElementById("buyPrice").textContent =
+    money(buyPrice);
+
+
+  document.getElementById("sectorName").textContent =
+    ref.name;
+
+  document.getElementById("refPE").textContent =
+    ref.pe.toFixed(1) + "x";
+
+  document.getElementById("refPB").textContent =
+    ref.pb.toFixed(1) + "x";
+
+
+  const rating = document.getElementById("rating");
+
+  rating.className = "rating";
+
+
+  if(price <= buyPrice){
+
+    rating.textContent = "BUY";
+    rating.classList.add("buy");
+
+  }
+
+  else if(price <= combined){
+
+    rating.textContent = "HOLD";
+    rating.classList.add("hold");
+
+  }
+
+  else{
+
+    rating.textContent = "AVOID";
+    rating.classList.add("avoid");
+
+  }
+
+
+  document.getElementById("upside").textContent =
+    "Estimated upside to combined fair value: " +
+    upside.toFixed(1) + "%";
+
+
+  scenario();
+
+}
+
+
+function scenario(){
+
+  const eps = number("eps");
+  const price = number("price");
+  const sector = document.getElementById("sector").value;
+
+  if(eps <= 0){
+
+    document.getElementById("bearPrice").textContent = "—";
+    document.getElementById("basePrice").textContent = "—";
+    document.getElementById("bullPrice").textContent = "—";
+
+    return;
+
+  }
+
+
+  const refPE = assumptions[sector].pe;
+
+  const bear = number("bearGrowth");
+  const base = number("baseGrowth");
+  const bull = number("bullGrowth");
+
+
+  const bearEPS = eps * Math.pow(1 + bear/100,5);
+  const baseEPS = eps * Math.pow(1 + base/100,5);
+  const bullEPS = eps * Math.pow(1 + bull/100,5);
+
+
+  const bearPrice = bearEPS * refPE;
+  const basePrice = baseEPS * refPE;
+  const bullPrice = bullEPS * refPE;
+
+
+  document.getElementById("bearPrice").textContent =
+    money(bearPrice);
+
+  document.getElementById("basePrice").textContent =
+    money(basePrice);
+
+  document.getElementById("bullPrice").textContent =
+    money(bullPrice);
+
+}
+
+
+function resetApp(){
+
+  document.getElementById("ticker").value = "";
+  document.getElementById("price").value = "";
+  document.getElementById("eps").value = "";
+  document.getElementById("bvps").value = "";
+  document.getElementById("growth").value = "";
+  document.getElementById("dividend").value = "";
+  document.getElementById("mos").value = "20";
+
+
+  document.getElementById("pe").textContent = "—";
+  document.getElementById("pb").textContent = "—";
+  document.getElementById("yield").textContent = "—";
+  document.getElementById("growthDisplay").textContent = "—";
+
+  document.getElementById("peFair").textContent = "—";
+  document.getElementById("pbFair").textContent = "—";
+  document.getElementById("combinedFair").textContent = "—";
+  document.getElementById("buyPrice").textContent = "—";
+
+  document.getElementById("sectorName").textContent = "—";
+  document.getElementById("refPE").textContent = "—";
+  document.getElementById("refPB").textContent = "—";
+
+  document.getElementById("rating").textContent = "—";
+  document.getElementById("rating").className = "rating";
+
+  document.getElementById("upside").textContent = "—";
+
+  document.getElementById("bearPrice").textContent = "—";
+  document.getElementById("basePrice").textContent = "—";
+  document.getElementById("bullPrice").textContent = "—";
+
+}
+
+
+document.getElementById("sector").addEventListener("change", function(){
+
+  const ref = assumptions[this.value];
+
+  document.getElementById("sectorName").textContent =
+    ref.name;
+
+  document.getElementById("refPE").textContent =
+    ref.pe.toFixed(1) + "x";
+
+  document.getElementById("refPB").textContent =
+    ref.pb.toFixed(1) + "x";
+
+});
+
+</script>
+
 </body>
 </html>
