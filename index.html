@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>PSX Valuation Engine</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">PSX INVESTING</div>
+      <h1>Valuation Engine</h1>
+      <p class="sub">Sector-specific valuation, scenarios and long-term returns.</p>
+    </div>
+    <button id="resetBtn" class="ghost">Reset</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row two">
+        <label>Stock / ticker
+          <input id="ticker" value="FABL" maxlength="12">
+        </label>
+        <label>Sector
+          <select id="sector">
+            <option value="banking">Banking</option>
+            <option value="oilgas">Oil & Gas</option>
+            <option value="fertilizer">Fertilizer</option>
+            <option value="technology">Technology</option>
+            <option value="cement">Cement</option>
+            <option value="auto">Auto / Auto Parts</option>
+          </select>
+        </label>
+      </div>
+      <div class="source-note">
+        Prototype mode: financial inputs are editable. Live data integration is intentionally separated from the valuation engine.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Core inputs</h2>
+      <div id="inputs"></div>
+    </section>
+
+    <section class="card">
+      <h2>Valuation snapshot</h2>
+      <div id="snapshot" class="metric-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Scenario engine</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Key assumption</th>
+              <th>1Y return</th>
+              <th>5Y CAGR</th>
+              <th>10Y CAGR</th>
+              <th>10Y value</th>
+            </tr>
+          </thead>
+          <tbody id="scenarios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Investment decision</h2>
+      <div id="verdict"></div>
+    </section>
+
+    <section class="card">
+      <h2>How this model works</h2>
+      <div id="modelNotes"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>PSX Valuation Engine v1</span>
+    <span id="stamp"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
