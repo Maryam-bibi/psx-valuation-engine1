@@ -2,677 +2,246 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
-<title>PSX Valuation Engine</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PSX Islamic Bank Valuator</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f3f4f6;
-  color:#111827;
-}
-.container{
-  max-width:900px;
-  margin:auto;
-  padding:18px;
-}
-header{
-  background:#111827;
-  color:white;
-  padding:24px 20px;
-  border-radius:18px;
-  margin-bottom:18px;
-}
-.eyebrow{
-  font-size:12px;
-  letter-spacing:2px;
-  opacity:.7;
-  font-weight:bold;
-}
-h1{
-  margin:7px 0;
-  font-size:28px;
-}
-.sub{
-  margin:0;
-  color:#d1d5db;
-}
-.card{
-  background:white;
-  border-radius:16px;
-  padding:18px;
-  margin-bottom:16px;
-  box-shadow:0 3px 12px rgba(0,0,0,.06);
-}
-h2{
-  margin:0 0 14px;
-  font-size:20px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.field.full{
-  grid-column:1/-1;
-}
-label{
-  font-size:13px;
-  font-weight:bold;
-  color:#374151;
-}
-input,select{
-  width:100%;
-  padding:13px;
-  border:1px solid #d1d5db;
-  border-radius:10px;
-  font-size:16px;
-  background:white;
-}
-button{
-  border:0;
-  border-radius:10px;
-  padding:13px 18px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.primary{
-  width:100%;
-  background:#111827;
-  color:white;
-  margin-top:14px;
-}
-.secondary{
-  background:#e5e7eb;
-  color:#111827;
-}
-.metrics{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-.metric{
-  background:#f9fafb;
-  border:1px solid #e5e7eb;
-  border-radius:12px;
-  padding:14px;
-}
-.metric .title{
-  font-size:12px;
-  color:#6b7280;
-  margin-bottom:6px;
-}
-.metric .value{
-  font-size:22px;
-  font-weight:bold;
-}
-.result{
-  text-align:center;
-  padding:20px;
-  border-radius:14px;
-  background:#f9fafb;
-}
-.rating{
-  font-size:28px;
-  font-weight:bold;
-  margin:8px 0;
-}
-.buy{color:#047857}
-.hold{color:#b45309}
-.avoid{color:#b91c1c}
-.table{
-  width:100%;
-  border-collapse:collapse;
-}
-.table td{
-  padding:10px 4px;
-  border-bottom:1px solid #e5e7eb;
-}
-.table td:last-child{
-  text-align:right;
-  font-weight:bold;
-}
-.note{
-  font-size:12px;
-  color:#6b7280;
-  line-height:1.5;
-}
-.footer{
-  text-align:center;
-  color:#6b7280;
-  font-size:12px;
-  padding:8px 0 20px;
-}
-
-@media(max-width:650px){
-  .grid{
-    grid-template-columns:1fr;
-  }
-  .field.full{
-    grid-column:auto;
-  }
-  .metrics{
-    grid-template-columns:1fr 1fr;
-  }
-  h1{
-    font-size:24px;
-  }
-}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5f7;color:#17202a}
+header{background:#111827;color:#fff;padding:18px 14px;text-align:center}h1{font-size:21px;margin:0}h2{font-size:17px;margin:0 0 12px}
+.wrap{max-width:1100px;margin:auto;padding:12px}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:13px;box-shadow:0 2px 8px #0001}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}label{font-size:12px;color:#4b5563;display:block;margin-top:5px}
+input,select,button{width:100%;padding:10px;border:1px solid #ccd2d9;border-radius:8px;font-size:14px;margin:4px 0}
+button{background:#111827;color:#fff;border:0;font-weight:700;cursor:pointer}.secondary{background:#e5e7eb;color:#111827}.danger{background:#b91c1c}
+.metric{background:#f8fafc;border-radius:9px;padding:9px}.metric b{font-size:17px}.big{font-size:24px;font-weight:800}.good{color:#15803d}.bad{color:#b91c1c}.warn{color:#b45309}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #e5e7eb;padding:7px 4px;text-align:center}th{background:#f1f5f9}
+.small{font-size:11px;color:#64748b;line-height:1.4}.pill{display:inline-block;padding:5px 8px;border-radius:99px;background:#e5e7eb;font-size:11px;font-weight:700}
+@media(max-width:650px){.grid{grid-template-columns:1fr}table{font-size:10px}th,td{padding:6px 3px}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
 <header>
-  <div class="eyebrow">PSX INVESTING</div>
-  <h1>Valuation Engine</h1>
-  <p class="sub">Sector-aware value estimation for long-term investors</p>
+<h1>PSX Islamic Bank Valuator</h1>
+<div style="font-size:12px;color:#cbd5e1">MEBL • BIPL • FABL</div>
 </header>
 
-<div class="card">
-  <h2>Company Inputs</h2>
-
-  <div class="grid">
-
-    <div class="field">
-      <label>Stock Ticker</label>
-      <input id="ticker" type="text" placeholder="e.g. MARI">
-    </div>
-
-    <div class="field">
-      <label>Sector</label>
-      <select id="sector">
-        <option value="oil">Oil & Gas</option>
-        <option value="bank">Banking</option>
-        <option value="fertilizer">Fertilizer</option>
-        <option value="tech">Technology</option>
-        <option value="food">Food / Consumer</option>
-        <option value="other">Other</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Current Price (Rs)</label>
-      <input id="price" type="number" step="0.01" placeholder="100">
-    </div>
-
-    <div class="field">
-      <label>TTM EPS (Rs)</label>
-      <input id="eps" type="number" step="0.01" placeholder="10">
-    </div>
-
-    <div class="field">
-      <label>Book Value / Share (Rs)</label>
-      <input id="bvps" type="number" step="0.01" placeholder="50">
-    </div>
-
-    <div class="field">
-      <label>Expected EPS Growth (%)</label>
-      <input id="growth" type="number" step="0.1" placeholder="10">
-    </div>
-
-    <div class="field">
-      <label>Dividend / Share (Rs)</label>
-      <input id="dividend" type="number" step="0.01" placeholder="5">
-    </div>
-
-    <div class="field">
-      <label>Margin of Safety (%)</label>
-      <input id="mos" type="number" step="1" value="20">
-    </div>
-
-  </div>
-
-  <button class="primary" onclick="calculate()">CALCULATE VALUATION</button>
-  <button class="secondary" onclick="resetApp()" style="width:100%;margin-top:10px;">RESET</button>
-</div>
-
+<div class="wrap">
 
 <div class="card">
-  <h2>Market Metrics</h2>
-
-  <div class="metrics">
-
-    <div class="metric">
-      <div class="title">P/E</div>
-      <div class="value" id="pe">—</div>
-    </div>
-
-    <div class="metric">
-      <div class="title">P/B</div>
-      <div class="value" id="pb">—</div>
-    </div>
-
-    <div class="metric">
-      <div class="title">Dividend Yield</div>
-      <div class="value" id="yield">—</div>
-    </div>
-
-    <div class="metric">
-      <div class="title">Growth</div>
-      <div class="value" id="growthDisplay">—</div>
-    </div>
-
-  </div>
+<h2>Add Financial Report Data</h2>
+<div class="grid">
+<div><label>Bank</label><select id="bank">
+<option>MEBL</option><option>BIPL</option><option>FABL</option>
+</select></div>
+<div><label>Period type</label><select id="type"><option>Annual</option><option>Quarter</option></select></div>
+<div><label>Period</label><input id="period" placeholder="FY 2025 / Q1 2026"></div>
+<div><label>Share price at period end</label><input id="price" type="number" step="0.01"></div>
+<div><label>EPS for this period</label><input id="eps" type="number" step="0.01"></div>
+<div><label>Book value/share</label><input id="bvps" type="number" step="0.01"></div>
+<div><label>ROE %</label><input id="roe" type="number" step="0.01"></div>
+<div><label>Dividend/share for this period</label><input id="dividend" type="number" step="0.01"></div>
 </div>
-
+<button onclick="saveRecord()">Save Record</button>
+<div class="small">Enter each annual report and/or quarterly report once. The app keeps the history on this device.</div>
+</div>
 
 <div class="card">
-  <h2>Fair Value</h2>
-
-  <table class="table">
-
-    <tr>
-      <td>Fair Value — P/E Method</td>
-      <td id="peFair">—</td>
-    </tr>
-
-    <tr>
-      <td>Fair Value — P/B Method</td>
-      <td id="pbFair">—</td>
-    </tr>
-
-    <tr>
-      <td>Combined Fair Value</td>
-      <td id="combinedFair">—</td>
-    </tr>
-
-    <tr>
-      <td>Buy Price After Margin of Safety</td>
-      <td id="buyPrice">—</td>
-    </tr>
-
-  </table>
+<h2>Valuation</h2>
+<div class="grid">
+<div><label>Select bank</label><select id="viewBank" onchange="renderAll()"><option>MEBL</option><option>BIPL</option><option>FABL</option></select></div>
+<div><label>Current share price</label><input id="currentPrice" type="number" step="0.01" placeholder="Enter today's price" oninput="renderAll()"></div>
 </div>
 
+<div id="valuation"></div>
+</div>
 
 <div class="card">
-  <h2>Investment Rating</h2>
-
-  <div class="result">
-
-    <div class="note">Calculated from current price versus estimated fair value</div>
-
-    <div id="rating" class="rating">—</div>
-
-    <div id="upside" class="note">—</div>
-
-  </div>
+<h2>Bank Comparison</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Bank</th><th>P/E</th><th>P/B</th><th>ROE</th><th>5Y ROE</th><th>Div.Yld</th><th>Fair Value</th><th>Upside</th><th>Verdict</th></tr></thead>
+<tbody id="comparison"></tbody>
+</table></div>
 </div>
-
 
 <div class="card">
-  <h2>Sector Assumptions</h2>
-
-  <table class="table">
-
-    <tr>
-      <td>Selected Sector</td>
-      <td id="sectorName">—</td>
-    </tr>
-
-    <tr>
-      <td>Reference Fair P/E</td>
-      <td id="refPE">—</td>
-    </tr>
-
-    <tr>
-      <td>Reference Fair P/B</td>
-      <td id="refPB">—</td>
-    </tr>
-
-  </table>
-
-  <p class="note">
-    These are starting assumptions, not automatic truth. Actual fair value should
-    be adjusted for earnings quality, debt, cyclicality, ROE, cash flow,
-    dividend sustainability and future growth.
-  </p>
+<h2>Saved History</h2>
+<div class="grid"><div><label>Bank</label><select id="historyBank" onchange="renderHistory()"><option>MEBL</option><option>BIPL</option><option>FABL</option></select></div></div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Period</th><th>Type</th><th>Price</th><th>EPS</th><th>BVPS</th><th>ROE</th><th>Div</th><th>Delete</th></tr></thead>
+<tbody id="history"></tbody>
+</table></div>
 </div>
-
 
 <div class="card">
-  <h2>5-Year Scenario</h2>
-
-  <div class="grid">
-
-    <div class="field">
-      <label>Bear Growth (%)</label>
-      <input id="bearGrowth" type="number" value="5">
-    </div>
-
-    <div class="field">
-      <label>Base Growth (%)</label>
-      <input id="baseGrowth" type="number" value="10">
-    </div>
-
-    <div class="field">
-      <label>Bull Growth (%)</label>
-      <input id="bullGrowth" type="number" value="15">
-    </div>
-
-  </div>
-
-  <button class="primary" onclick="scenario()">RUN 5-YEAR SCENARIO</button>
-
-  <table class="table" style="margin-top:14px;">
-
-    <tr>
-      <td>Bear Case Price</td>
-      <td id="bearPrice">—</td>
-    </tr>
-
-    <tr>
-      <td>Base Case Price</td>
-      <td id="basePrice">—</td>
-    </tr>
-
-    <tr>
-      <td>Bull Case Price</td>
-      <td id="bullPrice">—</td>
-    </tr>
-
-  </table>
-
+<h2>Valuation Assumptions</h2>
+<div class="grid">
+<div><label>Cost of equity %</label><input id="ke" type="number" value="16" step="0.1" oninput="renderAll()"></div>
+<div><label>Long-term growth %</label><input id="g" type="number" value="8" step="0.1" oninput="renderAll()"></div>
+<div><label>P/B weight %</label><input id="wPB" type="number" value="50" step="1" oninput="renderAll()"></div>
+<div><label>P/E weight %</label><input id="wPE" type="number" value="30" step="1" oninput="renderAll()"></div>
+<div><label>Dividend weight %</label><input id="wDDM" type="number" value="20" step="1" oninput="renderAll()"></div>
+</div>
+<div class="small">Combined fair value uses P/B, normalized P/E and dividend (DDM) methods. Weights should total 100%. If DDM cannot be calculated, the app redistributes its weight to the other usable methods.</div>
 </div>
 
-
-<div class="footer">
-  PSX Valuation Engine • For valuation analysis, not automatic financial advice
+<div class="card">
+<h2>Backup</h2>
+<button onclick="exportData()">Download Backup</button>
+<input type="file" accept=".json" onchange="importData(event)">
+<button class="danger" onclick="clearAll()">Delete All Data</button>
+<div class="small">Keep a backup after major updates. Data is stored locally in your browser.</div>
 </div>
 
 </div>
-
 
 <script>
+const BANKS={MEBL:"Meezan Bank",BIPL:"BankIslami",FABL:"Faysal Bank"};
+let data=JSON.parse(localStorage.getItem("psxIslamicBankValuator")||"{}");
+for(const b of Object.keys(BANKS)) if(!data[b]) data[b]=[];
 
-const assumptions = {
+function db(){localStorage.setItem("psxIslamicBankValuator",JSON.stringify(data))}
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function recs(b){return data[b]||[]}
+function annuals(b){return recs(b).filter(x=>x.type==="Annual")}
+function quarters(b){return recs(b).filter(x=>x.type==="Quarter")}
 
-  oil: {
-    name:"Oil & Gas",
-    pe:8,
-    pb:1.4
-  },
-
-  bank: {
-    name:"Banking",
-    pe:8,
-    pb:1.0
-  },
-
-  fertilizer: {
-    name:"Fertilizer",
-    pe:10,
-    pb:2.0
-  },
-
-  tech: {
-    name:"Technology",
-    pe:14,
-    pb:2.5
-  },
-
-  food: {
-    name:"Food / Consumer",
-    pe:15,
-    pb:2.5
-  },
-
-  other: {
-    name:"Other",
-    pe:10,
-    pb:1.5
-  }
-
-};
-
-
-function number(id){
-
-  return parseFloat(document.getElementById(id).value) || 0;
-
+function saveRecord(){
+ const b=document.getElementById("bank").value;
+ const r={type:document.getElementById("type").value,period:document.getElementById("period").value.trim(),
+ price:n("price"),eps:n("eps"),bvps:n("bvps"),roe:n("roe"),dividend:n("dividend"),saved:Date.now()};
+ if(!r.period||r.price<=0){alert("Enter at least period and share price.");return}
+ data[b].push(r); data[b].sort((a,b)=>a.saved-b.saved); db(); renderAll();
+ document.getElementById("period").value="";
+ alert("Saved.");
 }
 
-
-function money(value){
-
-  if(!isFinite(value)) return "—";
-
-  return "Rs " + value.toFixed(2);
-
+function latest(b){
+ const a=recs(b); return a.length?a[a.length-1]:null;
 }
 
-
-function calculate(){
-
-  const price = number("price");
-  const eps = number("eps");
-  const bvps = number("bvps");
-  const growth = number("growth");
-  const dividend = number("dividend");
-  const mos = number("mos");
-
-  const sector = document.getElementById("sector").value;
-  const ref = assumptions[sector];
-
-  if(price <= 0 || eps <= 0 || bvps <= 0){
-
-    alert("Enter Current Price, EPS and Book Value/Share.");
-    return;
-
-  }
-
-
-  const pe = price / eps;
-
-  const pb = price / bvps;
-
-  const divYield = dividend > 0
-    ? (dividend / price) * 100
-    : 0;
-
-
-  const peFair = eps * ref.pe;
-
-  const pbFair = bvps * ref.pb;
-
-
-  /*
-    Weighted valuation:
-    P/E receives 60%
-    P/B receives 40%
-  */
-
-  const combined = (peFair * 0.60) + (pbFair * 0.40);
-
-  const buyPrice = combined * (1 - mos/100);
-
-  const upside = ((combined / price) - 1) * 100;
-
-
-  document.getElementById("pe").textContent =
-    pe.toFixed(2) + "x";
-
-  document.getElementById("pb").textContent =
-    pb.toFixed(2) + "x";
-
-  document.getElementById("yield").textContent =
-    divYield.toFixed(2) + "%";
-
-  document.getElementById("growthDisplay").textContent =
-    growth.toFixed(1) + "%";
-
-
-  document.getElementById("peFair").textContent =
-    money(peFair);
-
-  document.getElementById("pbFair").textContent =
-    money(pbFair);
-
-  document.getElementById("combinedFair").textContent =
-    money(combined);
-
-  document.getElementById("buyPrice").textContent =
-    money(buyPrice);
-
-
-  document.getElementById("sectorName").textContent =
-    ref.name;
-
-  document.getElementById("refPE").textContent =
-    ref.pe.toFixed(1) + "x";
-
-  document.getElementById("refPB").textContent =
-    ref.pb.toFixed(1) + "x";
-
-
-  const rating = document.getElementById("rating");
-
-  rating.className = "rating";
-
-
-  if(price <= buyPrice){
-
-    rating.textContent = "BUY";
-    rating.classList.add("buy");
-
-  }
-
-  else if(price <= combined){
-
-    rating.textContent = "HOLD";
-    rating.classList.add("hold");
-
-  }
-
-  else{
-
-    rating.textContent = "AVOID";
-    rating.classList.add("avoid");
-
-  }
-
-
-  document.getElementById("upside").textContent =
-    "Estimated upside to combined fair value: " +
-    upside.toFixed(1) + "%";
-
-
-  scenario();
-
+function latestAnnual(b){
+ const a=annuals(b); return a.length?a[a.length-1]:null;
 }
 
-
-function scenario(){
-
-  const eps = number("eps");
-  const price = number("price");
-  const sector = document.getElementById("sector").value;
-
-  if(eps <= 0){
-
-    document.getElementById("bearPrice").textContent = "—";
-    document.getElementById("basePrice").textContent = "—";
-    document.getElementById("bullPrice").textContent = "—";
-
-    return;
-
-  }
-
-
-  const refPE = assumptions[sector].pe;
-
-  const bear = number("bearGrowth");
-  const base = number("baseGrowth");
-  const bull = number("bullGrowth");
-
-
-  const bearEPS = eps * Math.pow(1 + bear/100,5);
-  const baseEPS = eps * Math.pow(1 + base/100,5);
-  const bullEPS = eps * Math.pow(1 + bull/100,5);
-
-
-  const bearPrice = bearEPS * refPE;
-  const basePrice = baseEPS * refPE;
-  const bullPrice = bullEPS * refPE;
-
-
-  document.getElementById("bearPrice").textContent =
-    money(bearPrice);
-
-  document.getElementById("basePrice").textContent =
-    money(basePrice);
-
-  document.getElementById("bullPrice").textContent =
-    money(bullPrice);
-
+function ttmEPS(b){
+ const q=quarters(b);
+ if(q.length>=4) return q.slice(-4).reduce((s,x)=>s+x.eps,0);
+ const a=latestAnnual(b); return a?a.eps:0;
 }
 
-
-function resetApp(){
-
-  document.getElementById("ticker").value = "";
-  document.getElementById("price").value = "";
-  document.getElementById("eps").value = "";
-  document.getElementById("bvps").value = "";
-  document.getElementById("growth").value = "";
-  document.getElementById("dividend").value = "";
-  document.getElementById("mos").value = "20";
-
-
-  document.getElementById("pe").textContent = "—";
-  document.getElementById("pb").textContent = "—";
-  document.getElementById("yield").textContent = "—";
-  document.getElementById("growthDisplay").textContent = "—";
-
-  document.getElementById("peFair").textContent = "—";
-  document.getElementById("pbFair").textContent = "—";
-  document.getElementById("combinedFair").textContent = "—";
-  document.getElementById("buyPrice").textContent = "—";
-
-  document.getElementById("sectorName").textContent = "—";
-  document.getElementById("refPE").textContent = "—";
-  document.getElementById("refPB").textContent = "—";
-
-  document.getElementById("rating").textContent = "—";
-  document.getElementById("rating").className = "rating";
-
-  document.getElementById("upside").textContent = "—";
-
-  document.getElementById("bearPrice").textContent = "—";
-  document.getElementById("basePrice").textContent = "—";
-  document.getElementById("bullPrice").textContent = "—";
-
+function ttmDividend(b){
+ const q=quarters(b);
+ if(q.length>=4) return q.slice(-4).reduce((s,x)=>s+x.dividend,0);
+ const a=latestAnnual(b); return a?a.dividend:0;
 }
 
+function fiveYearROE(b){
+ const a=annuals(b).filter(x=>x.roe>0).slice(-5);
+ return a.length?a.reduce((s,x)=>s+x.roe,0)/a.length:0;
+}
 
-document.getElementById("sector").addEventListener("change", function(){
+function sustainableROE(b){
+ const l=latest(b),avg=fiveYearROE(b);
+ if(!l)return 0; if(!avg)return l.roe;
+ return avg*.7+l.roe*.3;
+}
 
-  const ref = assumptions[this.value];
+function normalizedEPS(b){
+ const a=annuals(b).filter(x=>x.eps>0).slice(-5);
+ if(!a.length)return ttmEPS(b);
+ return a.reduce((s,x)=>s+x.eps,0)/a.length;
+}
 
-  document.getElementById("sectorName").textContent =
-    ref.name;
+function historicalPE(b){
+ const a=annuals(b).filter(x=>x.price>0&&x.eps>0).slice(-5);
+ if(!a.length)return 0;
+ return a.reduce((s,x)=>s+x.price/x.eps,0)/a.length;
+}
 
-  document.getElementById("refPE").textContent =
-    ref.pe.toFixed(1) + "x";
+function fairPB(b){
+ const roe=sustainableROE(b)/100,ke=n("ke")/100,g=n("g")/100;
+ if(!roe||ke<=g)return 0;
+ return Math.max(0,(roe-g)/(ke-g));
+}
 
-  document.getElementById("refPB").textContent =
-    ref.pb.toFixed(1) + "x";
+function calc(b){
+ const l=latest(b); if(!l)return null;
+ const price=parseFloat(document.getElementById("currentPrice").value)||l.price;
+ const eps=ttmEPS(b),bvps=l.bvps||latestAnnual(b)?.bvps||0,div=ttmDividend(b);
+ const pe=eps>0?price/eps:0,pb=bvps>0?price/bvps:0,dy=price>0?div/price*100:0;
+ const avgROE=fiveYearROE(b),sus=sustainableROE(b),fpb=fairPB(b);
+ const fvPB=bvps*fpb;
+ const normEPS=normalizedEPS(b);
+ const histPE=historicalPE(b);
+ const fairPE=histPE>0?histPE:Math.max(6,Math.min(12,fpb/(sus/100||.01)));
+ const fvPE=normEPS*fairPE;
+ const ke=n("ke")/100,g=n("g")/100;
+ const fvDDM=(div>0&&ke>g)?div*(1+g)/(ke-g):0;
+ let wpb=n("wPB"),wpe=n("wPE"),wddm=n("wDDM");
+ const usable=[fvPB>0?wpb:0,fvPE>0?wpe:0,fvDDM>0?wddm:0],sum=usable.reduce((a,x)=>a+x,0);
+ const fair=sum>0?(fvPB*usable[0]+fvPE*usable[1]+fvDDM*usable[2])/sum:0;
+ const upside=price>0?(fair/price-1)*100:0;
+ const vals=[fvPB,fvPE,fvDDM].filter(x=>x>0);
+ let verdict=upside>=25?"UNDERVALUED":upside<=-20?"OVERVALUED":"FAIR";
+ return {l,price,eps,bvps,div,pe,pb,dy,avgROE,sus,fpb,fvPB,normEPS,histPE,fairPE,fvPE,fvDDM,fair,upside,verdict,min:Math.min(...vals),max:Math.max(...vals)};
+}
 
-});
+function renderBank(){
+ const b=document.getElementById("viewBank").value,c=calc(b),box=document.getElementById("valuation");
+ if(!c){box.innerHTML="<p>No data saved for this bank.</p>";return}
+ const cls=c.upside>=25?"good":c.upside<=-20?"bad":"warn";
+ box.innerHTML=`
+ <div class="grid">
+  <div class="metric">Current price<br><b>Rs ${c.price.toFixed(2)}</b></div>
+  <div class="metric">TTM P/E<br><b>${c.pe?c.pe.toFixed(2)+"x":"—"}</b></div>
+  <div class="metric">P/B<br><b>${c.pb?c.pb.toFixed(2)+"x":"—"}</b></div>
+  <div class="metric">Latest ROE<br><b>${c.l.roe.toFixed(2)}%</b></div>
+  <div class="metric">5Y avg ROE<br><b>${c.avgROE?c.avgROE.toFixed(2)+"%":"—"}</b></div>
+  <div class="metric">Sustainable ROE<br><b>${c.sus?c.sus.toFixed(2)+"%":"—"}</b></div>
+  <div class="metric">Dividend yield<br><b>${c.dy?c.dy.toFixed(2)+"%":"—"}</b></div>
+  <div class="metric">Fair P/B<br><b>${c.fpb?c.fpb.toFixed(2)+"x":"—"}</b></div>
+ </div>
+ <br>
+ <div class="grid">
+  <div class="metric">P/B Fair Value<br><b>Rs ${c.fvPB?c.fvPB.toFixed(2):"—"}</b></div>
+  <div class="metric">P/E Fair Value<br><b>Rs ${c.fvPE?c.fvPE.toFixed(2):"—"}</b></div>
+  <div class="metric">Dividend Fair Value<br><b>Rs ${c.fvDDM?c.fvDDM.toFixed(2):"—"}</b></div>
+  <div class="metric">Fair Value Range<br><b>Rs ${c.min.toFixed(0)} – ${c.max.toFixed(0)}</b></div>
+ </div>
+ <br>
+ <div class="metric"><span class="big">Combined Fair Value: Rs ${c.fair.toFixed(2)}</span></div>
+ <div class="metric ${cls}"><span class="big">${c.upside>=0?"+":""}${c.upside.toFixed(1)}% vs price</span><br><b>${c.verdict}</b></div>
+ <div class="small">TTM EPS uses the latest four quarterly EPS figures when four quarters are saved; otherwise the latest annual EPS. Normalized EPS is the average of up to five annual EPS figures. Fair P/E uses the bank's saved 5-year average P/E when available.</div>`;
+}
 
+function renderComparison(){
+ let h="";
+ for(const b of Object.keys(BANKS)){
+  const c=calc(b);
+  if(!c){h+=`<tr><td><b>${b}</b></td><td colspan="8">No data</td></tr>`;continue}
+  h+=`<tr><td><b>${b}</b></td><td>${c.pe.toFixed(1)}x</td><td>${c.pb.toFixed(2)}x</td><td>${c.l.roe.toFixed(1)}%</td><td>${c.avgROE.toFixed(1)}%</td><td>${c.dy.toFixed(1)}%</td><td>Rs ${c.fair.toFixed(0)}</td><td class="${c.upside>=25?"good":c.upside<=-20?"bad":"warn"}">${c.upside>=0?"+":""}${c.upside.toFixed(0)}%</td><td>${c.verdict}</td></tr>`;
+ }
+ document.getElementById("comparison").innerHTML=h;
+}
+
+function renderHistory(){
+ const b=document.getElementById("historyBank").value,a=recs(b);
+ document.getElementById("history").innerHTML=a.length?[...a].reverse().map((r,i)=>{
+  const idx=a.length-1-i;
+  return `<tr><td>${r.period}</td><td>${r.type}</td><td>${r.price}</td><td>${r.eps}</td><td>${r.bvps}</td><td>${r.roe}%</td><td>${r.dividend}</td><td><button class="danger" onclick="del('${b}',${idx})">X</button></td></tr>`
+ }).join(""):`<tr><td colspan="8">No saved records</td></tr>`;
+}
+
+function del(b,i){if(confirm("Delete this record?")){data[b].splice(i,1);db();renderAll()}}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="PSX-Islamic-Banks-Backup.json";a.click();
+}
+function importData(e){
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.MEBL||!x.BIPL||!x.FABL)throw 1;data=x;db();renderAll();alert("Backup restored.")}catch{alert("Invalid backup file.")}};r.readAsText(f)
+}
+function clearAll(){if(confirm("Delete ALL saved data?")){data={MEBL:[],BIPL:[],FABL:[]};db();renderAll()}}
+function renderAll(){renderBank();renderComparison();renderHistory()}
+renderAll();
 </script>
-
 </body>
 </html>
